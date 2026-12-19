@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDOF Free Vibration Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab bench — controls + computed properties on the left, live cantilever and three stacked response traces on the right */
+:root{
+  --bg:#f5f6f4; --panel:#ffffff; --ink:#1c2420; --muted:#5d6a63; --line:#d8ddd9;
+  --disp:#1f5fae; --vel:#c2410c; --acc:#7a1f8f; --accent:#0f766e; --steel:#9aa5a0;
+  --display:"Archivo",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111614; --panel:#19201d; --ink:#e6ece8; --muted:#97a59e; --line:#2c3632;
+  --disp:#6ea8ff; --vel:#fb8c4a; --acc:#d17be6; --accent:#2dd4bf; --steel:#6b7772; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --panel:#19201d; --ink:#e6ece8; --muted:#97a59e; --line:#2c3632;
+  --disp:#6ea8ff; --vel:#fb8c4a; --acc:#d17be6; --accent:#2dd4bf; --steel:#6b7772; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px;display:grid;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,3.2vw,34px);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:14px;min-width:0}
+h2{font-family:var(--display);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.field{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.field label{font-weight:600}
+.field label i{font-family:var(--mono);font-style:normal;color:var(--muted);font-weight:400;font-size:13px}
+.field input[type=number]{width:96px;font:500 14px var(--mono);padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);text-align:right}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+button{font:600 13px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:5px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.prop{background:var(--panel);padding:8px 10px;display:grid;gap:1px}
+.prop .k{font-size:12px;color:var(--muted)}
+.prop .v{font:500 16px var(--mono);font-variant-numeric:tabular-nums}
+.prop .v small{font-size:11px;color:var(--muted)}
+.eq{font-family:"Times New Roman",Georgia,serif;font-size:17px;line-height:1.9;background:var(--bg);border-radius:6px;padding:10px 12px;overflow-x:auto}
+.eq i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15}.fr>span+span{border-top:1px solid}
+.right{display:grid;gap:12px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .t{font:500 14px var(--mono);color:var(--muted)}
+canvas{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#mech{height:340px}
+.trace{height:190px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.sel{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+select{font:500 13px var(--body);padding:5px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<a href="../index.html#teaching" style="position:fixed;z-index:50;right:12px;bottom:12px;font:600 13px system-ui,sans-serif;background:#0f766e;color:#fff;padding:8px 12px;border-radius:99px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Back to website</a>
+
+
+<div class="wrap">
+  <header>
+    <h1>SDOF Free Vibration Lab</h1>
+    <p class="sub">Undamped free vibration of a fixed–free (cantilever) SDOF system. Set m, k and the initial conditions.</p>
+  </header>
+
+  <div class="grid">
+    <aside class="panel">
+      <h2>System</h2>
+      <div class="field"><label for="m">Mass <i>m</i></label><input type="number" id="m" step="any" min="0.01"><input type="range" id="mR" min="0" max="1000" aria-label="Mass slider"><span class="note" style="grid-column:1/-1">kg</span></div>
+      <div class="field"><label for="k">Stiffness <i>k</i></label><input type="number" id="k" step="any" min="0.1"><input type="range" id="kR" min="0" max="1000" aria-label="Stiffness slider"><span class="note" style="grid-column:1/-1">N/m (lateral stiffness of the column)</span></div>
+      <h2>Initial conditions</h2>
+      <div class="field"><label for="u0">Displacement <i>u(0)</i></label><input type="number" id="u0" step="any"><input type="range" id="u0R" min="-50" max="50" step="1" aria-label="Initial displacement slider"><span class="note" style="grid-column:1/-1">mm</span></div>
+      <div class="field"><label for="v0">Velocity <i>u̇(0)</i></label><input type="number" id="v0" step="any"><input type="range" id="v0R" min="-1000" max="1000" step="10" aria-label="Initial velocity slider"><span class="note" style="grid-column:1/-1">mm/s</span></div>
+
+      <h2>Dynamic properties</h2>
+      <div class="props" id="props"></div>
+
+      <h2>Equations</h2>
+      <div class="eq">
+        ω<sub>n</sub> = √(<i>k</i>/<i>m</i>) &nbsp;&nbsp; <i>f</i><sub>n</sub> = ω<sub>n</sub>/2π &nbsp;&nbsp; <i>T</i><sub>n</sub> = 1/<i>f</i><sub>n</sub><br>
+        <i>u</i>(<i>t</i>) = <i>u</i>(0) cos ω<sub>n</sub><i>t</i> + <span class="fr"><span class="num"><i>u̇</i>(0)</span><span>ω<sub>n</sub></span></span> sin ω<sub>n</sub><i>t</i><br>
+        <i>u̇</i>(<i>t</i>) = −<i>u</i>(0) ω<sub>n</sub> sin ω<sub>n</sub><i>t</i> + <i>u̇</i>(0) cos ω<sub>n</sub><i>t</i><br>
+        <i>ü</i>(<i>t</i>) = −ω<sub>n</sub><sup>2</sup> <i>u</i>(<i>t</i>)<br>
+        <i>u</i><sub>o</sub> = √( <i>u</i>(0)<sup>2</sup> + [<i>u̇</i>(0)/ω<sub>n</sub>]<sup>2</sup> )
+      </div>
+    </aside>
+
+    <section class="right">
+      <div class="bar">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="primary" id="play">Pause</button>
+          <button id="restart">Restart</button>
+          <label class="sel">Time axis <select id="win"><option value="1">0–1 s</option><option value="2" selected>0–2 s</option><option value="5">0–5 s</option><option value="10">0–10 s</option></select></label>
+          <label class="sel">Speed <select id="spd"><option value="1">Real time</option><option value="0.5">½×</option><option value="0.25" selected>¼×</option><option value="0.1">1/10×</option><option value="0.05">1/20×</option></select></label>
+        </div>
+        <span class="t" id="clock">t = 0.000 s</span>
+      </div>
+      <canvas id="mech" aria-label="Animated cantilever column with lumped mass at the top"></canvas>
+      <canvas id="cu" class="trace" aria-label="Displacement versus time"></canvas>
+      <canvas id="cv" class="trace" aria-label="Velocity versus time"></canvas>
+      <canvas id="ca" class="trace" aria-label="Acceleration versus time"></canvas>
+      <div class="legend">
+        <span style="--c:var(--disp)">Displacement u(t)</span>
+        <span style="--c:var(--vel)">Velocity u̇(t)</span>
+        <span style="--c:var(--acc)">Acceleration ü(t)</span>
+        <span style="--c:var(--steel)">Dashed: ± peak value</span><span style="--c:var(--accent)">Bracket: one natural period T<sub>n</sub></span>
+      </div>
+      <p class="note" id="speedNote"></p>
+    </section>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const S={m:10,k:4000,u0:20,v0:300,win:2,spd:0.25};
+const LOG={m:[0.1,1000],k:[10,1e6]};
+const toR=(v,[a,b])=>Math.round(1000*Math.log(v/a)/Math.log(b/a));
+const fromR=(r,[a,b])=>a*Math.pow(b/a,r/1000);
+const sig=(x,n=4)=>{if(!isFinite(x))return"∞";if(x===0)return"0";const a=Math.abs(x);return a>=1e5||a<1e-3?x.toExponential(2):(+x.toPrecision(n)).toString()};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function syncInputs(){
+  $("m").value=sig(S.m);$("k").value=sig(S.k);$("u0").value=S.u0;$("v0").value=S.v0;
+  $("mR").value=toR(S.m,LOG.m);$("kR").value=toR(S.k,LOG.k);$("u0R").value=clamp(S.u0,-50,50);$("v0R").value=clamp(S.v0,-1000,1000);
+}
+function num(id,def){const v=parseFloat($(id).value);return isFinite(v)?v:def}
+
+// ---- undamped response ----
+let M={};
+function model(){
+  const {m,k,u0,v0}=S, wn=Math.sqrt(k/m), B=v0/wn;
+  const R={B,u0,wn,fn:wn/2/Math.PI,Tn:2*Math.PI/wn,amp:Math.hypot(u0,B),phi:Math.atan2(u0,B)};
+  R.u=t=>u0*Math.cos(wn*t)+B*Math.sin(wn*t);
+  R.v=t=>-u0*wn*Math.sin(wn*t)+v0*Math.cos(wn*t);
+  R.a=t=>-wn*wn*R.u(t);
+  R.umax=R.amp;R.vmax=wn*R.amp;R.amax=wn*wn*R.amp;
+  R.tEnd=S.win;
+  const N=Math.round(clamp(S.win*R.fn*80,1500,30000));R.t=[];R.U=[];R.V=[];R.Aa=[];
+  for(let i=0;i<=N;i++){const t=R.tEnd*i/N;R.t.push(t);R.U.push(R.u(t));R.V.push(R.v(t));R.Aa.push(R.a(t))}
+  return R;
+}
+function renderProps(){
+  const R=M, rows=[
+    ["Circular frequency ω<sub>n</sub>",sig(R.wn),"rad/s"],
+    ["Natural frequency f<sub>n</sub>",sig(R.fn),"Hz"],
+    ["Natural period T<sub>n</sub>",sig(R.Tn),"s"],
+    ["Amplitude u<sub>o</sub>",sig(R.amp),"mm"],
+    ["Peak velocity ω<sub>n</sub>u<sub>o</sub>",sig(R.vmax),"mm/s"],
+    ["Peak accel. ω<sub>n</sub><sup>2</sup>u<sub>o</sub>",sig(R.amax),"mm/s²"],
+    ["Peak accel. in g",sig(R.amax/9806.65,3),"g"],
+    ["Phase φ (sin form)",sig(R.phi*180/Math.PI,4),"deg"]
+  ];
+  $("props").innerHTML=rows.map(([k,v,u])=>`<div class="prop"><span class="k">${k}</span><span class="v">${v} <small>${u}</small></span></div>`).join("");
+}
+
+// ---- canvas helpers ----
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function setup(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height]}
+
+function niceStep(w){return w<=1?0.1:w<=2?0.25:w<=5?0.5:1}
+function trace(c,arr,fn,max,color,label,unit,t,ytitle,showT){
+  const [x,W,H]=setup(c), L=78,Rr=26,T=26,B=34, pw=W-L-Rr, ph=H-T-B;
+  const ink=css("--ink"),mut=css("--muted"),line=css("--line"),steel=css("--steel"),acc=css("--accent");
+  x.clearRect(0,0,W,H);
+  const ymax=(max||1)*1.18;
+  const X=tt=>L+pw*tt/M.tEnd, Y=v=>T+ph/2-(v/ymax)*(ph/2);
+  x.strokeStyle=line;x.lineWidth=1;x.font="11px "+css("--mono");x.fillStyle=mut;x.textAlign="right";x.textBaseline="middle";
+  [-1,0,1].forEach(f=>x.fillText(sig(f*max,3),L-6,Y(f*max)));
+  const st=niceStep(M.tEnd);x.textAlign="center";x.textBaseline="top";
+  for(let n=0;n*st<=M.tEnd+1e-9;n++){const tt=n*st,xx=X(tt);x.beginPath();x.moveTo(xx,T);x.lineTo(xx,T+ph);x.stroke();x.fillText(+tt.toFixed(2),xx,T+ph+6)}
+  x.textAlign="right";x.font="600 12px "+css("--body");x.fillText("t (s)",L-8,T+ph+6);x.font="11px "+css("--mono");
+  x.strokeStyle=mut;x.beginPath();x.moveTo(L,Y(0));x.lineTo(L+pw,Y(0));x.stroke();
+  x.setLineDash([5,4]);x.strokeStyle=steel;x.lineWidth=1.2;[1,-1].forEach(s=>{x.beginPath();x.moveTo(L,Y(s*max));x.lineTo(L+pw,Y(s*max));x.stroke()});x.setLineDash([]);
+  x.strokeStyle=color;x.lineWidth=M.tEnd/M.Tn>40?1.2:2.2;x.lineJoin="round";x.beginPath();arr.forEach((v,i)=>{const xx=X(M.t[i]),yy=Y(v);i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.stroke();
+  if(showT&&M.Tn<M.tEnd){ // bracket for one period, starting at the first zero up-crossing... simpler: at first peak
+    let tp=(Math.atan2(M.B,M.u0)/M.wn+M.Tn)%M.Tn; while(X(tp)<L+170&&tp+2*M.Tn<=M.tEnd)tp+=M.Tn; const x1=X(tp),x2=X(tp+M.Tn),yb=T-6;
+    if(tp+M.Tn<=M.tEnd){x.strokeStyle=acc;x.lineWidth=1.5;x.beginPath();x.moveTo(x1,yb+5);x.lineTo(x1,yb);x.lineTo(x2,yb);x.lineTo(x2,yb+5);x.stroke();
+      x.fillStyle=acc;x.font="600 11px "+css("--mono");x.textAlign="left";x.textBaseline="middle";x.fillText(`Tn = ${sig(M.Tn,3)} s`,x2+6,yb)}}
+  const cx=X(t),cv=fn(t);
+  x.strokeStyle=ink;x.globalAlpha=.35;x.lineWidth=1;x.beginPath();x.moveTo(cx,T);x.lineTo(cx,T+ph);x.stroke();x.globalAlpha=1;
+  x.fillStyle=color;x.beginPath();x.arc(cx,Y(cv),5,0,7);x.fill();
+  x.textAlign="left";x.textBaseline="top";x.font="600 13px "+css("--body");x.fillStyle=color;x.fillText(label,L,4);
+  x.font="12px "+css("--mono");x.fillStyle=ink;x.textAlign="right";x.fillText(`${sig(cv,4)} ${unit}`,L+pw,5);
+  x.save();x.translate(16,T+ph/2);x.rotate(-Math.PI/2);x.textAlign="center";x.textBaseline="middle";x.fillStyle=color;x.font="600 13px "+css("--body");x.fillText(ytitle,0,0);x.restore();
+}
+
+// cantilever (fixed base, lumped mass at free top); deflected shape of a tip-loaded cantilever
+const trail=[];
+function mech(t){
+  const c=$("mech"),[x,W,H]=setup(c);x.clearRect(0,0,W,H);
+  const ink=css("--ink"),mut=css("--muted"),steel=css("--steel"),disp=css("--disp"),panel=css("--panel"),line=css("--line"),bg=css("--bg");
+  const baseY=H-40, topY=118, h=baseY-topY, cx=W<640?W/2:W*0.4;
+  const pxPerMm=Math.min(W*0.26,180)/Math.max(50,M.umax);   // fixed scale up to ±50 mm
+  const shape=s=>0.5*(3*s*s-s*s*s), dshape=s=>0.5*(6*s-3*s*s);
+  const u=M.u(t), tip=u*pxPerMm;
+  // ruler (mm) above the mass
+  const ry=30, span=Math.max(50,M.umax), stepMm=span>200?50:span>100?20:10;
+  x.strokeStyle=mut;x.fillStyle=mut;x.lineWidth=1;x.font="10px "+css("--mono");x.textAlign="center";x.textBaseline="top";
+  x.beginPath();x.moveTo(cx-span*pxPerMm,ry);x.lineTo(cx+span*pxPerMm,ry);x.stroke();
+  for(let mm=-Math.floor(span/stepMm)*stepMm;mm<=span+1e-9;mm+=stepMm){const xx=cx+mm*pxPerMm;x.beginPath();x.moveTo(xx,ry);x.lineTo(xx,ry+(mm===0?9:5));x.stroke();if(mm%(stepMm*2)===0)x.fillText(mm,xx,ry+10)}
+  x.textAlign="left";x.fillText("mm",cx+span*pxPerMm+6,ry-5);
+  // ±amplitude markers
+  x.fillStyle=steel;[1,-1].forEach(sg=>{const xx=cx+sg*M.umax*pxPerMm;x.beginPath();x.moveTo(xx,ry-1);x.lineTo(xx-5,ry-9);x.lineTo(xx+5,ry-9);x.closePath();x.fill()});
+  // equilibrium axis
+  x.strokeStyle=line;x.setLineDash([4,4]);x.beginPath();x.moveTo(cx,ry+10);x.lineTo(cx,baseY);x.stroke();x.setLineDash([]);
+  // ground
+  x.fillStyle=bg;x.fillRect(cx-90,baseY,180,16);x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(cx-90,baseY);x.lineTo(cx+90,baseY);x.stroke();
+  x.lineWidth=1;for(let xx=cx-86;xx<=cx+92;xx+=9){x.beginPath();x.moveTo(xx,baseY+1);x.lineTo(xx-9,baseY+12);x.stroke()}
+  // trail of the mass
+  // column: outline + core
+  const path=()=>{x.beginPath();for(let i=0;i<=48;i++){const s=i/48;const px=cx+tip*shape(s),py=baseY-s*h;i?x.lineTo(px,py):x.moveTo(px,py)}};
+  x.lineCap="round";x.lineJoin="round";x.strokeStyle=ink;x.lineWidth=12;path();x.stroke();x.strokeStyle=steel;x.lineWidth=5;path();x.stroke();x.lineCap="butt";
+  // base plate
+  x.fillStyle=ink;x.fillRect(cx-16,baseY-6,32,6);
+  // mass block rotated with the top slope
+  const th=Math.atan(tip*dshape(1)/h), mw=56, mh=36, mx=cx+tip, my=topY;
+  x.save();x.translate(mx,my);x.rotate(th);
+  x.fillStyle=disp;x.beginPath();x.roundRect?x.roundRect(-mw/2,-mh,mw,mh,6):x.rect(-mw/2,-mh,mw,mh);x.fill();
+  x.fillStyle=panel;x.font="600 17px "+css("--body");x.textAlign="center";x.textBaseline="middle";x.fillText("m",0,-mh/2);
+  x.restore();
+  // u arrow from equilibrium to current position at mass mid-height
+  const ay=topY-mh/2;
+  if(Math.abs(tip)>4){x.strokeStyle=css("--ink");x.lineWidth=1.6;const d=Math.sign(tip),ex=mx-d*(mw/2+4),sx=cx;
+    if(Math.abs(ex-sx)>6&&Math.sign(ex-sx)===d){x.beginPath();x.moveTo(sx,ay);x.lineTo(ex,ay);x.stroke();x.beginPath();x.moveTo(ex,ay);x.lineTo(ex-7*d,ay-4);x.lineTo(ex-7*d,ay+4);x.closePath();x.fillStyle=ink;x.fill()}}
+  // labels
+  x.textBaseline="alphabetic";
+  x.fillStyle=mut;x.font="italic 15px Georgia,serif";x.textAlign="left";x.fillText("k",cx+tip*shape(0.5)+12,baseY-0.5*h);
+  x.font="12px "+css("--body");x.fillText("fixed base",cx+96,baseY+12);
+  // course credit
+  x.textAlign="left";x.textBaseline="alphabetic";
+  if(W>=640){x.fillStyle=ink;x.font="800 17px "+css("--display");x.fillText("Structural Dynamics",18,H-34);x.fillStyle=mut;x.font="500 13px "+css("--body");x.fillText("Ahmad Tarawneh, Ph.D., P.E.",18,H-14)}
+  else{x.fillStyle=mut;x.font="600 11px "+css("--body");x.fillText("Structural Dynamics",12,H-17);x.font="11px "+css("--body");x.fillText("Ahmad Tarawneh, Ph.D., P.E.",12,H-4)}
+  if(W>=640){const rx=W-200;x.font="600 13px "+css("--mono");
+    [["u",u,"mm",disp],["u̇",M.v(t),"mm/s",css("--vel")],["ü",M.a(t),"mm/s²",css("--acc")]].forEach(([n,v,un,c2],i)=>{x.fillStyle=c2;x.fillText(`${n} = ${sig(v,3)} ${un}`,rx,90+i*24)})}
+}
+
+// ---- animation ----
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches, tNow=0, last=null;
+function draw(){
+  mech(tNow);
+  trace($("cu"),M.U,M.u,M.umax,css("--disp"),"Displacement u(t)","mm",tNow,"u (mm)",true);
+  trace($("cv"),M.V,M.v,M.vmax,css("--vel"),"Velocity u̇(t)","mm/s",tNow,"u̇ (mm/s)",false);
+  trace($("ca"),M.Aa,M.a,M.amax,css("--acc"),"Acceleration ü(t)","mm/s²",tNow,"ü (mm/s²)",false);
+  $("clock").textContent=`t = ${tNow.toFixed(3)} s`;
+}
+function frame(ts){
+  if(last!==null&&playing){const dt=Math.min(0.05,(ts-last)/1000);tNow+=dt*S.spd;if(tNow>M.tEnd){tNow=0;trail.length=0}}
+  last=ts;draw();requestAnimationFrame(frame);
+}
+function recompute(){
+  M=model();if(tNow>M.tEnd)tNow=0;renderProps();
+  const app=M.fn*S.spd;
+  $("speedNote").textContent=`Fixed time axis 0–${S.win} s: a stiffer or lighter system packs more cycles into the same window. `+
+    (S.spd===1?"Animation runs in real time. ":`Animation runs ${S.spd===0.5?"2":S.spd===0.25?"4":S.spd===0.1?"10":"20"}× slower than real time. `)+
+    (app>2.5?`The column is oscillating at an on-screen ${sig(app,2)} Hz, which is too fast to follow: choose a slower speed.`:`On screen it swings at ${sig(app,2)} cycles per second.`);
+}
+
+// ---- wiring ----
+function readAll(){S.m=Math.max(0.01,num("m",S.m));S.k=Math.max(0.1,num("k",S.k));S.u0=num("u0",S.u0);S.v0=num("v0",S.v0)}
+["m","k","u0","v0"].forEach(id=>$(id).addEventListener("input",()=>{readAll();$("mR").value=toR(S.m,LOG.m);$("kR").value=toR(S.k,LOG.k);$("u0R").value=clamp(S.u0,-50,50);$("v0R").value=clamp(S.v0,-1000,1000);recompute()}));
+$("mR").addEventListener("input",e=>{S.m=+fromR(+e.target.value,LOG.m).toPrecision(3);$("m").value=S.m;recompute()});
+$("kR").addEventListener("input",e=>{S.k=+fromR(+e.target.value,LOG.k).toPrecision(3);$("k").value=S.k;recompute()});
+$("u0R").addEventListener("input",e=>{S.u0=+e.target.value;$("u0").value=S.u0;tNow=0;recompute()});
+$("v0R").addEventListener("input",e=>{S.v0=+e.target.value;$("v0").value=S.v0;tNow=0;recompute()});
+$("win").addEventListener("change",e=>{S.win=+e.target.value;tNow=0;trail.length=0;recompute()});
+$("spd").addEventListener("change",e=>{S.spd=+e.target.value;trail.length=0;recompute()});
+$("play").addEventListener("click",()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play"});
+$("restart").addEventListener("click",()=>{tNow=0});
+$("play").textContent=playing?"Pause":"Play";
+syncInputs();recompute();requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

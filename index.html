@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmad Tarawneh, Ph.D., P.E. | Structural Engineering</title>
+<meta name="description" content="Ahmad N. Tarawneh, Ph.D., P.E. — Associate Professor of Structural Engineering at The Hashemite University. Research on anchorage to concrete, FRP-reinforced concrete, UHPC, prestressed concrete, reliability and machine learning.">
+<meta property="og:title" content="Ahmad Tarawneh, Ph.D., P.E. | Structural Engineering">
+<meta property="og:description" content="Associate Professor of Structural Engineering, The Hashemite University. 60+ peer-reviewed publications in concrete structures.">
+<meta property="og:image" content="img/headshot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f4f5f3; --paper:#ffffff; --ink:#151b18; --ink2:#2b3430; --muted:#5d6a63; --line:#d9dedb;
+  --accent:#0f766e; --accent-ink:#0b5a54; --accent-soft:#e3f1ef; --gold:#b7791f;
+  --display:"Archivo",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:max(20px,env(safe-area-inset-left,0px));
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--pad);padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(21,27,24,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font:800 17px var(--display);letter-spacing:-.01em;color:#fff;text-decoration:none;white-space:nowrap}
+.brand span{color:#7fd1c7;font-weight:600}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{color:#cfd8d4;text-decoration:none;font:500 14px var(--body);padding:8px 10px;border-radius:6px;white-space:nowrap}
+.links a:hover,.links a.on{color:#fff;background:rgba(255,255,255,.08)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:7px 10px;font:600 13px var(--body)}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#151b18;padding:8px var(--pad) 16px;display:none}
+  .links.open{display:flex}
+  .links a{padding:12px 10px;font-size:16px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1d2421}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,14,.92) 0%,rgba(12,16,14,.72) 38%,rgba(12,16,14,.15) 75%),linear-gradient(0deg,rgba(12,16,14,.85) 0%,rgba(12,16,14,0) 45%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:80px;padding-bottom:56px}
+.eyebrow{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7fd1c7;margin:0 0 14px}
+.hero h1{font:900 clamp(40px,7vw,84px)/0.98 var(--display);letter-spacing:-.025em;margin:0 0 18px;max-width:11ch}
+.hero .role{font:500 clamp(17px,2vw,21px)/1.45 var(--body);color:#dfe7e3;max-width:36em;margin:0 0 28px}
+.hero .role b{color:#fff;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);padding:11px 16px;border-radius:7px;text-decoration:none;border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06)}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.primary{background:var(--accent);border-color:var(--accent)}
+.btn.primary:hover{background:#12897f}
+.btn svg{width:16px;height:16px;flex:none}
+.caption{position:absolute;z-index:1;right:max(16px,env(safe-area-inset-right,0px));bottom:12px;font:400 11px var(--mono);color:rgba(255,255,255,.6)}
+
+/* ---------- stats ---------- */
+.stats{background:var(--ink);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 18px 26px 0;border-right:1px solid rgba(255,255,255,.12)}
+.stat+.stat{padding-left:22px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(28px,4vw,40px)/1 var(--display);color:#7fd1c7;margin-bottom:6px}
+.stat span{font-size:14px;color:#c4cec9}
+@media (max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}.stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.stat+.stat{padding-left:0}.stat:nth-child(even){padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}}
+
+/* ---------- sections ---------- */
+section.sec{padding:88px 0}
+section.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-bottom:40px;align-items:start}
+.sec-num{font:500 13px var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;padding-top:12px;border-top:2px solid var(--ink)}
+h2{font:800 clamp(30px,4.2vw,46px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.lede{font-size:18px;color:var(--ink2);max-width:46em;margin:0}
+@media (max-width:760px){section.sec{padding:60px 0}.sec-head{grid-template-columns:1fr;gap:10px;margin-bottom:28px}.sec-num{border-top:0;padding-top:0}}
+h3{font:700 19px/1.3 var(--display);margin:0 0 6px;letter-spacing:-.005em}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* about */
+.about{display:grid;grid-template-columns:220px 1fr;gap:24px}
+.about-body{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.about-body p{margin:0 0 14px}
+@media (max-width:900px){.about,.about-body{grid-template-columns:1fr}}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 22px 22px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.timeline .when{font:500 12.5px var(--mono);color:var(--muted)}
+.timeline .what{font-weight:600}
+.timeline .note{font-size:14.5px;color:var(--ink2)}
+.tag{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);margin:4px 6px 0 0;text-decoration:none}
+a.tag:hover{background:var(--accent);color:#fff}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cred{font:600 13px var(--body);padding:6px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+
+/* research cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
+section.alt .card{background:var(--bg)}
+.card .ico{width:40px;height:40px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:6px}
+.card .ico svg{width:22px;height:22px}
+.card p{margin:0;font-size:15px;color:var(--ink2)}
+.card .foot{margin-top:auto;padding-top:6px}
+
+/* publications */
+.featured{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:48px}
+.feat{background:var(--ink);color:#fff;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.feat:hover{background:#222b27}
+.feat .j{font:500 12px var(--mono);color:#7fd1c7;letter-spacing:.06em;text-transform:uppercase}
+.feat .t{font:700 18px/1.3 var(--display)}
+.feat .a{font-size:13.5px;color:#b8c4be;margin-top:auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.toolbar input{flex:1 1 240px;font:15px var(--body);padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px var(--body);padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pubs{list-style:none;margin:0;padding:0}
+.yr{font:800 22px var(--display);margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.pub{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pub .t{font-weight:600;color:var(--ink);text-decoration:none}
+.pub .t:hover{color:var(--accent-ink);text-decoration:underline}
+.pub .au{font-size:14px;color:var(--muted)}
+.pub .au b{color:var(--ink);font-weight:600}
+.pub .ve{font-size:14px;font-style:italic;color:var(--ink2)}
+.pub .go{align-self:center;font:500 12px var(--mono);color:var(--accent-ink);text-decoration:none;white-space:nowrap}
+.count{font:500 13px var(--mono);color:var(--muted)}
+.empty{padding:20px 0;color:var(--muted)}
+
+/* students */
+.students{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.stu{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.stu .who{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#7fd1c7;display:grid;place-items:center;font:700 16px var(--display);flex:none}
+.stu .deg{font:500 12.5px var(--mono);color:var(--muted)}
+.stu blockquote{margin:0;font:600 16.5px/1.4 var(--display);color:var(--ink)}
+.stu .rel{font-size:14px;color:var(--ink2)}
+.stu .rel a{font-weight:500}
+.join{margin-top:22px;padding:20px 22px;border-radius:10px;border:1px dashed var(--accent);background:var(--accent-soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.join p{margin:0;max-width:52em}
+
+/* teaching + labs */
+.courses{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.course{font:600 14px var(--body);padding:9px 14px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.lab:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.09)}
+.lab canvas{width:100%;height:150px;display:block;background:#f7f8f6;border-bottom:1px solid var(--line)}
+.lab .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lab .open{margin-top:auto;padding-top:8px;font:600 14px var(--body);color:var(--accent-ink)}
+.lab .kicker{font:500 12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+/* ACI */
+.aci{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+@media (max-width:900px){.aci{grid-template-columns:1fr}}
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px}
+.award{background:var(--ink);color:#fff;border-radius:10px;padding:18px 14px;text-align:center}
+.award b{display:block;font:900 30px/1 var(--display);color:#f1c76b}
+.award span{font-size:12.5px;color:#c4cec9}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{padding-left:28px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:10px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.aci-panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
+.aci-panel h3{margin-bottom:12px}
+.linklist{list-style:none;padding:0;margin:0}
+.linklist li{border-top:1px solid var(--line)}
+.linklist a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;text-decoration:none;font-weight:500}
+.linklist a::after{content:"↗";color:var(--muted)}
+
+/* practice */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.proj{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px 20px}
+section:not(.alt) .proj{background:var(--paper)}
+.proj p{margin:4px 0 0;font-size:15px;color:var(--ink2)}
+.proj .loc{font:500 12.5px var(--mono);color:var(--muted)}
+.sub-h{font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:40px 0 14px}
+.cols{columns:2 280px;column-gap:32px}
+.cols li{break-inside:avoid;margin-bottom:8px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact h2{color:#fff}
+.contact .lede{color:#c4cec9}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:30px}
+.cbox{border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+a.cbox:hover{background:rgba(255,255,255,.06)}
+.cbox .k{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7fd1c7}
+.cbox .v{font-weight:600;word-break:break-word}
+.copy{margin-top:8px;align-self:flex-start;font:600 12px var(--body);background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+footer{background:#0d110f;color:#8b9892;font-size:13px;padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.more{margin-top:18px;font:600 14px var(--body);padding:11px 18px;border-radius:8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+@media (max-width:600px){.caption{display:none}.hero{min-height:auto}.hero .wrap{padding-top:120px}}
+ .hero-face{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid rgba(255,255,255,.85);margin-bottom:18px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.portrait{margin:0}
+.portrait img{width:100%;max-width:240px;aspect-ratio:5/6;object-fit:cover;object-position:50% 15%;border-radius:10px;border:1px solid var(--line);background:#fff}
+.portrait figcaption{font:500 12.5px var(--mono);color:var(--muted);margin-top:10px;max-width:240px}
+@media (max-width:900px){.portrait img{max-width:180px}}
+.win{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:28px;margin-bottom:36px}
+.win p{color:#c4cec9;margin:0 0 12px}
+.win-h{font:800 clamp(22px,2.6vw,30px)/1.15 var(--display);color:#fff;margin:6px 0 12px}
+.kicker-gold{font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#f1c76b}
+.medals{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.medals li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 12px}
+.medals b{color:#f1c76b;font-family:var(--display)}
+.team{font-size:14px}
+.win .muted{color:#8fa199}
+.plaques{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plaques figure{margin:0}
+.plaques img{width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.plaques figcaption{font:500 12px var(--mono);color:#c4cec9;margin-top:6px;text-align:center}
+@media (max-width:900px){.win{grid-template-columns:1fr;padding:22px}}
+@media (max-width:520px){.plaques{grid-template-columns:1fr}}
+.event{margin:36px 0 0}
+.event{max-width:760px}
+.event img{width:100%;height:auto;border-radius:12px}
+.event figcaption{font:500 12.5px var(--mono);color:var(--muted);margin-top:8px}
+ .stack{margin:0 auto 40px;max-width:980px}
+.stack img{width:100%;height:auto}
+.lab-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.shot{margin:0;border-radius:12px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.shot figcaption{font:500 12.5px var(--mono);color:var(--muted);padding:10px 14px}
+.lab-grid .article{grid-column:1/-1;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.article .kicker{font:500 12px var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.article h3{margin:6px 0 8px}
+.cover{padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.cover img{width:100%;height:auto}
+.btn.dark{color:var(--ink);border-color:var(--line);background:var(--bg)}
+.btn.dark:hover{border-color:var(--ink)}
+button.btn{cursor:pointer}
+@media (max-width:760px){.lab-grid{grid-template-columns:1fr}.lab-grid .article{grid-template-columns:1fr;padding:18px}.cover{max-width:220px}}
+.reader{position:fixed;inset:0;z-index:100;background:rgba(10,13,12,.97);display:flex;flex-direction:column}
+.reader[hidden]{display:none}
+.reader-bar{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;color:#fff;font:500 14px var(--mono)}
+.reader-bar button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font:600 18px var(--body);width:42px;height:38px;border-radius:8px;margin-left:6px;cursor:pointer}
+.reader-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px 24px;text-align:center}
+.reader-body img{max-width:min(100%,900px);height:auto;background:#fff;border-radius:4px}
+.team-photo{margin:0 0 36px}
+.team-photo img{width:100%;border-radius:12px;max-height:600px;object-position:50% 30%;object-fit:cover}
+.team-photo figcaption{font:500 12.5px var(--mono);color:var(--muted);margin-top:8px}
+ .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.badges figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.badges img{height:92px;width:100%;object-fit:contain}
+.badges figcaption{font:600 12px var(--body);color:var(--ink2);text-align:center;line-height:1.3}
+@media (max-width:520px){.badges{grid-template-columns:repeat(2,1fr)}.badges img{height:84px}}
+ .browse{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+ .highlight{margin:28px 0 0;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.highlight img{width:100%;height:auto}
+.highlight .kicker{font:500 12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.highlight h3{margin:6px 0 8px}
+.highlight p{margin:0 0 16px;color:var(--ink2);font-size:15px}
+@media (max-width:860px){.highlight{grid-template-columns:1fr;padding:18px}}
+.dbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.db{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.db-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.db-cat{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:2px 8px;border-radius:99px}
+.db-n{font-size:13px;color:var(--muted);white-space:nowrap}
+.db-n b{font:800 24px var(--display);color:var(--ink)}
+.db h3{font-size:17px;margin:4px 0 0}
+.db p{margin:0;font-size:14.5px;color:var(--ink2)}
+.db-src{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.db-src a{font:500 12px var(--mono);text-decoration:none;color:var(--accent-ink);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--paper)}
+.db-src a:hover{border-color:var(--accent)}
+.pill{display:inline-block;font:600 11px var(--body);color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:1px 7px;margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">A. Tarawneh <span>Ph.D., P.E.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#lab">Lab</a>
+      <a href="#publications">Publications</a>
+      <a href="#databases">Databases</a>
+      <a href="#students">Students</a>
+      <a href="#teaching">Teaching &amp; Labs</a>
+      <a href="#aci">ACI Chapter</a>
+      <a href="#practice">Practice</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="bg" src="img/bridge.jpg" alt="Concrete arch of the Mike O'Callaghan–Pat Tillman Memorial Bridge seen from below against a cloudy sky">
+  <div class="wrap">
+    <img class="hero-face" src="img/headshot.jpg" alt="Portrait of Ahmad Tarawneh">
+    <p class="eyebrow">Structural Engineering · Concrete Structures</p>
+    <h1>Ahmad N. Tarawneh</h1>
+    <p class="role"><b>Associate Professor of Structural Engineering</b> at The Hashemite University, Jordan. Ph.D., P.E., LEED GA. I study how concrete structures behave and turn experiments and data into safer, simpler design provisions.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://scholar.google.com/citations?user=-vFlSzAAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.2v4L12 20l7-3.8v-4L12 16l-7-3.8z"/></svg>Google Scholar</a>
+      <a class="btn" href="https://orcid.org/0000-0002-9945-7582">ORCID</a>
+      <a class="btn" href="https://www.linkedin.com/in/atarawn/">LinkedIn</a>
+      <a class="btn" href="files/Tarawneh_CV.pdf">Download CV</a>
+    </div>
+  </div>
+  <span class="caption">Mike O’Callaghan–Pat Tillman Memorial Bridge · Photo: A. Tarawneh</span>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>60+</b><span>peer-reviewed publications</span></div>
+    <div class="stat"><b>7</b><span>M.Sc. students supervised</span></div>
+    <div class="stat"><b>3×</b><span>ACI Outstanding Student Chapter</span></div>
+    <div class="stat"><b>2</b><span>ACI international competition awards, 2026</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · About</div>
+      <div>
+        <h2>Research grounded in practice</h2>
+        <p class="lede">I am an educator, researcher and licensed engineer working on reinforced and prestressed concrete, UHPC, FRP systems, structural reliability and AI-assisted design.</p>
+      </div>
+    </div>
+    <div class="about">
+      <div></div>
+      <div class="about-body">
+        <div>
+          <p>I joined the Civil Engineering Department at The Hashemite University (ABET-accredited) in 2019 and became Associate Professor in 2023. I served as Vice-Dean of the Scientific Research Deanship (2023–2026), where I worked on research strategy, research-performance analytics and industry-funded projects. Before that, I was the founding Director of the Building Environment and Structural Systems Center (2020–2023). There I set up and commissioned the structural testing laboratory used by students, faculty and industry. <a class="tag" href="#lab">Featured in Concrete International, Dec 2024 →</a></p>
+          <p>Before academia, I designed high-rise towers and large developments in the UAE, Saudi Arabia and Jordan. That work included building finite element models, running nonlinear construction-stage analysis and doing value engineering. I keep that link to practice through consultancy and product-evaluation testing for industry.</p>
+          <div class="creds">
+            <span class="cred">P.E. — South Carolina</span>
+            <span class="cred">ACI 318-19 Certified Design Professional</span>
+            <span class="cred">JEA Consultant, Grade A</span>
+            <span class="cred">LEED Green Associate</span>
+            <span class="cred">ACI 440 &amp; 355 (2017–2024)</span>
+            <span class="cred">PCI Jenny Fellowship Advisory Committee</span>
+          </div>
+          <div class="badges">
+            <figure><img src="img/creds/pe-seal.png" alt="South Carolina Licensed Professional Engineer seal, Ahmad Nawaf Tarawneh"><figcaption>Professional Engineer, SC</figcaption></figure>
+            <figure><img src="img/creds/jea.png" alt="Jordan Engineers Association logo"><figcaption>JEA Consultant, Grade A</figcaption></figure>
+            <figure><img src="img/creds/aci-cert.png" alt="ACI Certification badge"><figcaption>ACI 318-19 Certified</figcaption></figure>
+            <figure><img src="img/creds/leed-ga.png" alt="LEED Green Associate badge"><figcaption>LEED Green Associate</figcaption></figure>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:16px">Education</h3>
+          <ul class="timeline">
+            <li>
+              <div class="when">2019 · Clemson University, USA</div>
+              <div class="what">Ph.D., Civil / Structural Engineering</div>
+              <div class="note">Dissertation: <em>Behavior and Design of Post-installed Anchors in Thin Concrete Members</em>. Sponsored by Metromont, DeWalt, Simpson Strong-Tie and ITW Redhead.</div>
+              <a class="tag" href="https://open.clemson.edu/all_dissertations/2353">Read the dissertation ↗</a>
+            </li>
+            <li>
+              <div class="when">2015 · The University of Jordan</div>
+              <div class="what">M.Sc., Structural Engineering</div>
+              <div class="note">Thesis: <em>Seismic Performance of Retrofitted RC Multistory Frames with Ground Soft-Story Due to Masonry Infill Walls</em></div>
+            </li>
+            <li>
+              <div class="when">2013 · The University of Jordan</div>
+              <div class="what">B.Sc., Civil Engineering</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="sec alt" id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · Research</div>
+      <div>
+        <h2>What I work on</h2>
+        <p class="lede">I combine lab testing, large experimental databases and reliability calibration to propose design models that codes and engineers can use.</p>
+      </div>
+    </div>
+    <div class="cards" id="areas"></div>
+    <figure class="highlight">
+      <img src="img/lab/anchor-breakout.jpg" alt="Concrete breakout cone of an adhesive anchor pulled through the full thickness of a thin concrete member, with the adhesive base visible below the concrete" loading="lazy">
+      <figcaption>
+        <span class="kicker">From my Ph.D. research · Clemson University</span>
+        <h3>Anchors through the full thickness of thin concrete</h3>
+        <p>Concrete breakout cone of an adhesive anchor installed through the full thickness of a thin member, such as a precast sandwich wall panel. Tests like this one led to design models for anchors in members thinner than current anchorage standards allow.</p>
+        <div class="btns"><a class="btn primary" href="https://open.clemson.edu/all_dissertations/2353" style="color:#fff">Read the dissertation ↗</a><a class="btn dark" href="https://doi.org/10.15554/pcij65.5-03">PCI Journal paper ↗</a></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- LAB -->
+<section class="sec" id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · Laboratory</div>
+      <div>
+        <h2>Building Environment &amp; Structural Systems Center</h2>
+        <p class="lede">I was the founding Director of BESSC at The Hashemite University (2020–2023). The center runs full-scale structural tests for research, teaching and industry.</p>
+      </div>
+    </div>
+    <div class="lab-grid">
+      <figure class="shot big"><img src="img/lab/slab-test.jpg" alt="Full-scale slab specimen under a hydraulic actuator and steel spreader beam, with a displacement transducer below" loading="lazy"><figcaption>Full-scale slab test under the loading frame</figcaption></figure>
+      <figure class="shot"><img src="img/lab/shear-crack.jpg" alt="Concrete specimen 38 V3 showing a diagonal shear crack near the support" loading="lazy"><figcaption>Diagonal shear crack at failure (specimen 38 V3)</figcaption></figure>
+      <div class="article">
+        <button class="cover" id="openArticle" aria-label="Read the Concrete International article"><img src="img/bessc/page-1.webp" alt="First page of the Concrete International article on BESSC" loading="lazy"></button>
+        <div>
+          <span class="kicker">Concrete International · Dec 2024 · Vol. 46, No. 12, pp. 58–61</span>
+          <h3>Advancing Structural Engineering at the Built Environment and Structural System Center of The Hashemite University</h3>
+          <p class="muted" style="margin:0 0 12px;font-size:15px">A. Tarawneh and A. Mhanna. The center’s testing capabilities, equipment and current research.</p>
+          <div class="btns"><button class="btn primary" id="openArticle2">Read the article</button><a class="btn dark" href="files/BESSC_Concrete_International_2024.pdf">Download PDF</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- READER -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Concrete International article" hidden>
+  <div class="reader-bar"><span id="pg">Page 1 of 4</span><div><button id="prev" aria-label="Previous page">‹</button><button id="next" aria-label="Next page">›</button><button id="closeR" aria-label="Close">✕</button></div></div>
+  <div class="reader-body" id="rbody"><img id="rimg" src="img/bessc/page-1.webp" alt="Article page"></div>
+</div>
+
+<!-- PUBLICATIONS -->
+<section class="sec alt" id="publications">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · Publications</div>
+      <div>
+        <h2>Publications</h2>
+        <p class="lede">Featured papers below. Browse the full list on its own page, or see citations on <a href="https://scholar.google.com/citations?user=-vFlSzAAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+      </div>
+    </div>
+    <figure class="stack"><img src="img/papers-stack.webp" alt="First pages of three papers: ACI Structural Journal, ASCE Journal of Structural Engineering and PCI Journal" loading="lazy"></figure>
+    <div class="featured" id="featured"></div>
+    <div class="browse">
+      <div><b><span id="pubCount">60+</span> publications</b><span class="muted"> · journal articles, book chapters and a magazine article, with search and filters</span></div>
+      <a class="btn primary" href="publications.html" style="color:#fff">Browse all publications →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DATABASES -->
+<section class="sec" id="databases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · Databases</div>
+      <div>
+        <h2>Experimental databases</h2>
+        <p class="lede">Many of my design models are built and checked against large databases of tests that I compiled from the published literature. These are the main ones, with the papers that use them.</p>
+      </div>
+    </div>
+    <div class="dbs" id="dbGrid"></div>
+    <div class="join" style="margin-top:26px">
+      <p><b>Need one of these databases?</b> They are available for research use. Contact me with the database name and how you plan to use it.</p>
+      <a class="btn primary" href="mailto:ahmadn@hu.edu.jo?subject=Database%20request" style="color:#fff">Request a database</a>
+    </div>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">Email: ahmadn@hu.edu.jo</p>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="sec alt" id="students">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · Students</div>
+      <div>
+        <h2>Graduate students</h2>
+        <p class="lede">M.Sc. students I advise at The Hashemite University, with the journal papers that came out of their theses.</p>
+      </div>
+    </div>
+    <div class="sub-h" style="margin-top:0">Graduates</div>
+    <div class="students" id="studentsGrid"></div>
+    <div class="sub-h">Current students · expected to graduate April 2027</div>
+    <div class="students" id="currentGrid"></div>
+    <div class="join">
+      <p><b>Prospective graduate students:</b> I welcome motivated students interested in concrete structures, UHPC, FRP reinforcement, anchorage, voided and hollow-core slabs, or machine learning for structural design.</p>
+      <a class="btn primary" href="#contact" style="color:#fff">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section class="sec" id="teaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · Teaching</div>
+      <div>
+        <h2>Teaching &amp; interactive labs</h2>
+        <p class="lede">My courses span analysis, design and dynamics. Average student evaluations exceed 90%. For Structural Dynamics, I build interactive labs where students change a parameter and watch the structure respond.</p>
+      </div>
+    </div>
+    <div class="courses">
+      <span class="course">Structural Dynamics</span><span class="course">Reinforced Concrete Design</span><span class="course">Prestressed Concrete</span><span class="course">Structural Analysis</span><span class="course">Steel Design</span><span class="course">Advanced Concrete Behavior</span>
+    </div>
+    <h3 style="margin-bottom:14px">Structural Dynamics virtual labs</h3>
+    <div class="labs">
+      <a class="lab" href="labs/free-vibration.html"><canvas data-kind="free" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 1 · SDOF</span><h3>Free Vibration</h3><p class="muted" style="margin:0;font-size:15px">Undamped cantilever: set m, k and initial conditions, then watch ωₙ, Tₙ and the u, u̇, ü traces update live.</p><span class="open">Open lab →</span></div></a>
+      <a class="lab" href="labs/damped-vibration.html"><canvas data-kind="damped" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 2 · SDOF</span><h3>Damped Free Vibration</h3><p class="muted" style="margin:0;font-size:15px">Under-, critically and over-damped response, with the decay envelope, damped period and logarithmic decrement.</p><span class="open">Open lab →</span></div></a>
+      <a class="lab" href="labs/forced-vibration.html"><canvas data-kind="forced" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 3 · SDOF</span><h3>Harmonic Forced Vibration</h3><p class="muted" style="margin:0;font-size:15px">Transient and steady-state parts, the response factor R<sub>d</sub>, and what happens at resonance.</p><span class="open">Open lab →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ACI -->
+<section class="sec alt" id="aci">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · Student Chapter</div>
+      <div>
+        <h2>ACI Student Chapter at HU</h2>
+        <p class="lede">I founded and advise the American Concrete Institute student chapter at The Hashemite University (ACI-HU), established in 2021 in the Civil Engineering Department.</p>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-text">
+        <span class="kicker-gold">2026 · Atlanta, GA</span>
+        <h3 class="win-h">Two awards at the ACI Concrete Solutions Competition</h3>
+        <p>On May 28, 2026, our student team won two awards at ACI’s international Concrete Solutions Competition:</p>
+        <ul class="medals"><li><b>3rd Place</b> Overall Highest Score</li><li><b>3rd Place</b> Most Innovative Design</li></ul>
+        <p class="team"><span class="muted">Team:</span> Ahmad Dweik, Yousef Al-Kawarik, Saleh Darwish, Leen Al-Asbahi, Maryam Al-Jamrah, Raja’a Al-Salhi, Besher Alrefaat, Sanad Al-Balawnah. <span class="muted">Faculty advisor:</span> Ahmad Tarawneh.</p>
+      </div>
+      <div class="plaques">
+        <figure><img src="img/aci-2026-overall.jpg" alt="ACI plaque: 3rd Place Award, Overall Highest Score Category, 2026 Concrete Solutions Competition, Hashemite University" loading="lazy"><figcaption>Overall Highest Score</figcaption></figure>
+        <figure><img src="img/aci-2026-innovative.jpg" alt="ACI plaque: 3rd Place Award, Most Innovative Design Category, 2026 Concrete Solutions Competition, Hashemite University" loading="lazy"><figcaption>Most Innovative Design</figcaption></figure>
+      </div>
+    </div>
+    <figure class="team-photo"><img src="img/aci-team.jpg" alt="ACI-HU student chapter members with their faculty advisor in front of the Civil Engineering Department, holding the chapter banner and the ACI Outstanding University 2022 banner" loading="lazy"><figcaption>ACI-HU chapter members in front of the Civil Engineering Department, with the ACI Outstanding University 2022 award</figcaption></figure>
+    <div class="aci">
+      <div>
+        <div class="awards">
+          <div class="award"><b>2022</b><span>Outstanding Chapter</span></div>
+          <div class="award"><b>2024</b><span>Outstanding Chapter</span></div>
+          <div class="award"><b>2025</b><span>Outstanding Chapter</span></div>
+        </div>
+        <ul class="checks">
+          <li>Recognized by ACI in 2022, 2024 and 2025 for chapter activities.</li>
+          <li>Two 3rd-place awards at the ACI Concrete Solutions Competition, 2026.</li>
+          <li>First place in the concrete competition hosted by The University of Jordan.</li>
+          <li>Open days, technical seminars and student competitions that connect students with the concrete industry.</li>
+          <li>Hands-on experience in the Building Environment and Structural Systems Center lab.</li>
+        </ul>
+      </div>
+      <div class="aci-panel">
+        <h3>Links</h3>
+        <ul class="linklist">
+          <li><a href="https://pic.hu.edu.jo/Upload/55000000/55010000/ACI.pdf">ACI-HU chapter activities (HU)</a></li>
+          <li><a href="https://www.concrete.org/Portals/0/Files/PDF/2024-StudentChapterAwards.pdf">ACI 2024 Student Chapter Awards</a></li>
+          <li><a href="https://www.concrete.org/Portals/0/Files/PDF/ACIStudentChapterAwardWinners-2025.pdf">ACI 2025 Student Chapter Award Winners</a></li>
+          <li><a href="https://www.concrete.org/students/studentchapteraward.aspx">About the ACI Student Chapter Awards</a></li>
+        </ul>
+        <p class="muted" style="font-size:14px;margin:14px 0 0">Students at HU who want to join the chapter can contact me by email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="sec" id="practice">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · Practice &amp; Service</div>
+      <div>
+        <h2>Selected projects, consulting &amp; service</h2>
+        <p class="lede">Design work on towers in the Gulf, industry-funded testing, and service to journals and technical committees.</p>
+      </div>
+    </div>
+
+    <div class="sub-h" style="margin-top:0">Selected funded research &amp; industry consultation</div>
+    <div class="two">
+      <div class="proj"><h3>One-way Shear Design of Voided Slabs</h3><span class="loc">Funded by The Fourth Dimension Company &amp; HU Deanship of Scientific Research</span><p>No code provisions currently cover shear in voided slabs. This project develops design recommendations and strength reduction factors so firms no longer need project-specific tests.</p></div>
+      <div class="proj"><h3>foermli® GmbH, Switzerland</h3><span class="loc">Product evaluation</span><p>Designed and ran an experimental program to evaluate foermli value-engineering products, including the foermli voided slab system.</p></div>
+      <div class="proj"><h3>Modular Concrete Company</h3><span class="loc">Product evaluation</span><p>Experimental evaluation of the structural performance of the company’s hollow-core slabs.</p></div>
+      <div class="proj"><h3>Strand Slip in Hollow-Core Slabs</h3><span class="loc">Research project</span><p>Effect of concrete mixture quality on strand slipping in hollow-core slabs.</p></div>
+    </div>
+
+    <div class="sub-h">Selected structural design projects</div>
+    <div class="two">
+      <div class="proj"><h3>Rafal Living Tower, 65 stories</h3><span class="loc">Riyadh, Saudi Arabia · e.construct</span><p>FE model with wind-tunnel loads (RWDI), raft design in SAFE, outrigger layouts for drift control, and long-term creep/shrinkage analysis of differential shortening for third-party review by Thornton Tomasetti.</p></div>
+      <div class="proj"><h3>MAG Cluster Z-Tower</h3><span class="loc">Dubai, UAE · e.construct</span><p>Re-checked the as-built pile foundation after major architectural changes, identified overstressed piles and evaluated retrofit options.</p></div>
+      <div class="proj"><h3>Bright Star Tower</h3><span class="loc">Dubai, UAE · e.construct</span><p>Structural system study using post-tensioned transfer slabs to remove ground-floor columns. Modeled and designed the beams, columns and walls.</p></div>
+    </div>
+
+    <figure class="event"><img src="img/event.jpg" alt="Ahmad Tarawneh at the ACI–JEA workshop on evaluating and rehabilitating existing concrete structures" loading="lazy"><figcaption>ACI–JEA workshop: Methodology for the Evaluation and Rehabilitation of Existing Concrete Structures based on ACI 536-25, ACI 562 and ACI 440.13-24</figcaption></figure>
+    <div class="two" style="margin-top:8px">
+      <div>
+        <div class="sub-h">Invited talks &amp; conferences</div>
+        <ul class="cols" style="columns:1;padding-left:18px;margin:0">
+          <li>Speaker, ACI 24 Hours of Concrete Knowledge (online), 2025</li>
+          <li>18th World Conference on Earthquake Engineering (WCEE2024), Milan</li>
+          <li>Speaker, 9th Jordan International Civil Engineering Conference (JICEC9), 2024</li>
+          <li>3rd Int. Workshop on Plasticity, Damage &amp; Fracture of Engineering Materials, Turkey, 2023</li>
+          <li>PCI Convention, Louisville, KY, 2019</li>
+          <li>ACI Convention, Las Vegas, NV, 2018</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-h">Reviewer for</div>
+        <ul class="cols" style="columns:1;padding-left:18px;margin:0">
+          <li>ACI Structural Journal</li>
+          <li>Engineering Structures; Structures (Elsevier)</li>
+          <li>ASCE-ASME J. of Risk and Uncertainty in Engineering Systems</li>
+          <li>Architecture, Structures and Construction (Springer)</li>
+          <li>Structural Engineering and Mechanics (Techno Press)</li>
+          <li>Frontiers in Built Environment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" style="border-color:#fff;color:#7fd1c7">10 · Contact</div>
+      <div>
+        <h2>Let’s work together</h2>
+        <p class="lede">For research collaboration, industry testing and consultancy, graduate supervision or invited talks.</p>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="cbox"><span class="k">Email</span><a class="v" style="color:#fff" href="mailto:ahmadn@hu.edu.jo">ahmadn@hu.edu.jo</a><button class="copy" data-copy="ahmadn@hu.edu.jo">Copy address</button></div>
+      <div class="cbox"><span class="k">Office</span><span class="v">Department of Civil Engineering<br>The Hashemite University, Zarqa, Jordan</span></div>
+      <a class="cbox" href="https://scholar.google.com/citations?user=-vFlSzAAAAAJ&amp;hl=en"><span class="k">Google Scholar</span><span class="v">Citations &amp; full list ↗</span></a>
+      <a class="cbox" href="https://orcid.org/0000-0002-9945-7582"><span class="k">ORCID</span><span class="v">0000-0002-9945-7582 ↗</span></a>
+      <a class="cbox" href="https://www.linkedin.com/in/atarawn/"><span class="k">LinkedIn</span><span class="v">in/atarawn ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Ahmad N. Tarawneh, Ph.D., P.E.</span><span>Structural Engineering · The Hashemite University</span></div></footer>
+
+<script src="js/pubs.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gs=t=>"https://scholar.google.com/scholar?q="+encodeURIComponent('"'+t+'"');
+$("#yr").textContent=new Date().getFullYear();
+
+// ---- nav ----
+const btn=$("#menuBtn"),links=$("#links");
+btn.addEventListener("click",()=>{const o=links.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");btn.setAttribute("aria-expanded",false)}));
+const secs=[...document.querySelectorAll("section[id]")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+
+// ---- copy ----
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select the address above"}setTimeout(()=>b.textContent="Copy address",2000)}));
+
+// ---- research areas ----
+const ic={
+ anchor:'<path d="M12 2v14M8 6h8M5 13a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="4" r="2" fill="currentColor"/>',
+ frp:'<path d="M3 17h18M3 7h18" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="17" cy="12" r="2" fill="currentColor"/>',
+ uhpc:'<path d="M3 20h18M5 20V9l7-5 7 5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/>',
+ pre:'<path d="M2 10h20v5H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 13c6 2 14 2 20 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M5 15v4M19 15v4" stroke="currentColor" stroke-width="2"/>',
+ rel:'<path d="M3 20c3-1 4-15 9-15s6 14 9 15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20V12" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>',
+ ml:'<circle cx="5" cy="6" r="2" fill="currentColor"/><circle cx="5" cy="18" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="6" r="2" fill="currentColor"/><circle cx="19" cy="18" r="2" fill="currentColor"/><path d="M5 6l7 6 7-6M5 18l7-6 7 6" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+ slab:'<rect x="2" y="8" width="20" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+};
+const AREAS=[
+ ["anchor","Anchorage to Concrete","Behavior and design of post-installed screw and adhesive anchors, including full-thickness embedment in thin members such as sandwich wall panels and steel-fiber concrete.","anchors"],
+ ["frp","FRP-Reinforced Concrete","Shear, flexure, punching and slender-column design for concrete reinforced with GFRP and CFRP bars, and hybrid FRP/steel systems.","frp"],
+ ["uhpc","Ultra-High Performance Concrete","Shear resistance of UHPC girders: evaluating FHWA, AASHTO and other models against databases and proposing simplified, reliable models.","uhpc"],
+ ["slab","Voided & Hollow-Core Slabs","One-way and web-shear capacity of voided flat plates and prestressed hollow-core slabs, through testing and code evaluation.","slabs"],
+ ["pre","Prestressed Concrete","Prestress losses, strand slip and shear in precast/prestressed members.","prestressed"],
+ ["rel","Reliability Calibration","Strength reduction (φ) factor calibration and database evaluation of code provisions for new materials and anchors.","reliability"],
+ ["ml","Machine Learning for Design","Interpretable data-driven models (neural networks, GEP, Bayesian optimization) for capacity prediction and mixture design.","ml"]
+];
+$("#areas").innerHTML=AREAS.map(([i,t,d,k])=>`<div class="card"><div class="ico"><svg viewBox="0 0 24 24">${ic[i]}</svg></div><h3>${t}</h3><p>${d}</p><div class="foot"><a class="tag" href="#publications" data-topic="${k}">See papers →</a></div></div>`).join("");
+
+// ---- publications (featured) ----
+const PUBS=window.PUBS||[];
+const plink=p=>p.doi?"https://doi.org/"+p.doi:gs(p.t);
+const rank=v=>/ACI|Journal of Structural|PCI/.test(v)?1:0;
+$("#featured").innerHTML=PUBS.filter(p=>p.f).sort((a,b)=>rank(b.v)-rank(a.v)).slice(0,6).map(p=>`<a class="feat" href="${plink(p)}"><span class="j">${esc(p.v.split(",")[0])} · ${p.y}</span><span class="t">${esc(p.t)}</span><span class="a">${esc(p.a)}</span></a>`).join("");
+$("#pubCount").textContent=PUBS.length;
+document.querySelectorAll("[data-topic]").forEach(a=>a.setAttribute("href","publications.html#"+a.dataset.topic));
+
+// ---- students ----
+const byTitle=t=>PUBS.find(p=>p.t.toLowerCase()===t.toLowerCase());
+const ST=[
+ ["MA","Maha Abu Nabaa","M.Sc. · Graduated Jan 2024","Shear design of voided slabs: experimental and analytical investigation",["One-way shear strength design of flat-plate voided slabs"]],
+ ["AD","Ahmad Al Daiabat","M.Sc. · Graduated Jun 2024","Data-Driven Evaluation of the ACI 440.11-22 One- and Two-way Shear Design Provisions",["Punching Shear of FRP-RC Slab–Column Connections: A Comprehensive Database","Machine learning-based evaluation of punching shear resistance for steel/FRP-RC slabs"]],
+ ["HA","Hadeel Amerah","M.Sc. · Graduated Dec 2024","Shear Design of UHPC Girders",["Shear resistance of UHPC girders: Experimental database evaluation of the FHWA-HRT-23-077","Performance Evaluation of Current Design Models in Predicting Shear Resistance of UHPC Girders"]]
+];
+const CUR=[
+ ["RM","Ruaa Mustafa","Diagnosing Prestress Loss Design: An Evaluation of Nine Methods Against Measured Data"],
+ ["HA","Haneen Alshaketheep","Correcting and Diagnosing UHPC Shear Design Codes with Interpretable Machine Learning"],
+ ["DG","Dania Ghzawi","Experimental and Analytical Investigation of UHPC Shear Strength"],
+ ["FK","Faris Khawaldeh","Structural Performance Evaluation of Reinforced Geopolymer Concrete"]
+];
+const card=(ini,n,d,t,ps)=>`<div class="stu"><div class="who"><div class="avatar">${ini}</div><div><h3 style="margin:0">${n}</h3><div class="deg">${d}</div></div></div><blockquote>“${esc(t)}”</blockquote>${ps&&ps.length?`<div class="rel"><span class="muted">Related papers:</span><ul style="margin:6px 0 0;padding-left:18px">${ps.map(x=>{const p=byTitle(x);return `<li><a href="${p?plink(p):gs(x)}">${esc(x)}</a></li>`}).join("")}</ul></div>`:""}</div>`;
+$("#studentsGrid").innerHTML=ST.map(r=>card(...r)).join("");
+$("#currentGrid").innerHTML=CUR.map(([i,n,t])=>card(i,n,'M.Sc. · <span class="pill">In progress</span>',t)).join("");
+
+// ---- article reader ----
+const reader=$("#reader"),rimg=$("#rimg"),N=4;let cur=1,lastFocus=null;
+function show(i){cur=Math.min(N,Math.max(1,i));rimg.src=`img/bessc/page-${cur}.webp`;rimg.alt=`Article page ${cur} of ${N}`;$("#pg").textContent=`Page ${cur} of ${N}`;$("#rbody").scrollTop=0}
+function openR(){lastFocus=document.activeElement;reader.hidden=false;document.body.style.overflow="hidden";show(1);$("#closeR").focus()}
+function closeR(){reader.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus()}
+$("#openArticle").addEventListener("click",openR);$("#openArticle2").addEventListener("click",openR);
+$("#closeR").addEventListener("click",closeR);$("#prev").addEventListener("click",()=>show(cur-1));$("#next").addEventListener("click",()=>show(cur+1));
+addEventListener("keydown",e=>{if(reader.hidden)return;if(e.key==="Escape")closeR();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+let tx=null;$("#rbody").addEventListener("touchstart",e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+$("#rbody").addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));tx=null});
+[2,3,4].forEach(i=>{const im=new Image();im.src=`img/bessc/page-${i}.webp`});
+
+// ---- databases ----
+const DB=[
+ ["Shear","Shear of steel- and FRP-RC beams","1,469","beams","Five sets: FRP-RC beams without shear reinforcement (288) and with it (56); steel-RC beams without (759) and with (157) shear reinforcement; prestressed beams without shear reinforcement (209).",["Modified Shear Design Model for Steel- and Fiber-Reinforced Polymer-Reinforced Concrete Beams"]],
+ ["Shear","FRP-RC slender and deep beams","388","beams","FRP-RC beams without shear reinforcement tested in shear, covering slender and deep beams.",["Machine Learning Prediction Model for Shear Capacity of FRP-RC Slender and Deep Beams"]],
+ ["Shear","Shear of UHPC girders","198","specimens","UHPC beams and girders with different cross-sections and levels of prestressing, used to evaluate FHWA, AASHTO and other shear models.",["Shear Design of UHPC Girders: A Simplified and Reliable Model","Performance Evaluation of Current Design Models in Predicting Shear Resistance of UHPC Girders"]],
+ ["Shear","RC and SFRC deep beams without stirrups","453","beams","Two sets: 281 RC deep beams and 172 steel fiber–reinforced concrete deep beams.",["Sustainability of Using Steel Fibers in Reinforced Concrete Deep Beams without Stirrups"]],
+ ["Shear","Recycled aggregate concrete beams","276","tests","RAC beams compiled from the literature for automated analysis and design.",["Automated analysis and design for recycled aggregate reinforced concrete beams"]],
+ ["Slabs","Punching shear of steel and FRP-RC slabs","539","tests","Two-way shear tests on slabs reinforced with steel or FRP bars, including 145 FRP-RC and 390 steel-RC slabs used for the unified model.",["Machine learning-based evaluation of punching shear resistance for steel/FRP-RC slabs","Unified two-way shear model for steel and FRP-RC slabs: Evaluation and reliability calibration"]],
+ ["Slabs","FRP-RC slab–column connections","197","connections","Interior and edge slab–column connections reinforced with FRP bars, tested in punching shear.",["Punching Shear of FRP-RC Slab–Column Connections: A Comprehensive Database"]],
+ ["Columns","FRP-RC columns","241","columns","Columns reinforced with FRP bars, used to build interaction diagrams and slenderness limits.",["ColumnsNet: Neural Network Model for Constructing Interaction Diagrams and Slenderness Limit for FRP-RC Columns"]],
+ ["Columns","Slender FRP-RC columns","53","columns","Tested slender FRP-RC columns used to develop a flexural stiffness model.",["Data-Driven Flexural Stiffness Model of FRP-Reinforced Concrete Slender Columns"]],
+ ["Columns","Circular columns with GFRP spirals and hoops","95","columns","Circular concrete columns confined with GFRP transverse reinforcement.",["Confinement model for circular concrete columns transversely reinforced with GFRP spirals and hoops"]],
+ ["Flexure","FRP-RC beams in flexure","164","beams","FRP-reinforced beams tested in flexure, with failure mode and flexural capacity.",["Machine Learning Framework for Predicting Failure Mode and Flexural Capacity of FRP-Reinforced Beams"]],
+ ["Anchorage","Concrete breakout in steel fiber–reinforced concrete","765","tests","Cast-in-place and post-installed anchors in SFRC failing by concrete breakout.",["Concrete Breakout in Steel Fiber-Reinforced Concrete: Database, Evaluation, and Design Recommendations"]],
+ ["Prestressed","Prestress losses in girders","113","girders","Experimentally measured prestress losses in pretensioned concrete girders.",["Hybrid Data-Driven Machine Learning Framework for Determining Prestressed Concrete Losses"]],
+ ["Steel","Shear links in eccentrically braced frames","200","specimens","Shear link tests with W-rolled and built-up sections.",["Analytical Evaluation of Shear Link Capacity in EBF: Beam-Truss Action Analogy"]],
+ ["Materials","Rice husk ash concrete","192","specimens","Compressive strength tests on concrete containing rice husk ash.",["Estimating Rice Husk Ash Concrete Compressive Strength Using Hybrid Machine Learning Methodology"]]
+];
+$("#dbGrid").innerHTML=DB.map(([cat,t,n,u,d,ps])=>`<article class="db"><div class="db-top"><span class="db-cat">${cat}</span><span class="db-n"><b>${n}</b> ${u}</span></div><h3>${t}</h3><p>${d}</p><div class="db-src">${ps.map(x=>{const p=byTitle(x);return `<a href="${p?plink(p):gs(x)}">${p?esc(p.v.split(",")[0])+" "+p.y:"Paper"} ↗</a>`}).join("")}</div></article>`).join("");
+
+// ---- lab thumbnails ----
+function thumb(c){
+  const k=c.dataset.kind,d=window.devicePixelRatio||1,r=c.getBoundingClientRect(),W=r.width,H=r.height;
+  c.width=W*d;c.height=H*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,W,H);
+  const m=H/2,A=H*0.36,L=16,R=W-16;
+  x.strokeStyle="#d9dedb";x.lineWidth=1;x.beginPath();x.moveTo(L,m);x.lineTo(R,m);x.stroke();
+  const f=t=>k==="free"?Math.cos(t*9):k==="damped"?Math.exp(-t*1.6)*Math.cos(t*11):(-0.5*(t*9*Math.cos(t*9)-Math.sin(t*9)))/12;
+  if(k==="damped"){x.setLineDash([4,4]);x.strokeStyle="#9aa5a0";[1,-1].forEach(s=>{x.beginPath();for(let i=0;i<=200;i++){const t=i/200*2,px=L+(R-L)*i/200,py=m-s*A*Math.exp(-t*1.6);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});x.setLineDash([])}
+  x.strokeStyle=k==="forced"?"#c81e1e":"#1f5fae";x.lineWidth=2.2;x.beginPath();
+  for(let i=0;i<=400;i++){const t=i/400*2,px=L+(R-L)*i/400,py=m-A*f(t);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+  x.font="500 11px 'IBM Plex Mono',monospace";x.fillStyle="#5d6a63";x.fillText(k==="free"?"u(t), ζ = 0":k==="damped"?"u(t), ζ = 8%":"u(t) at ω = ωₙ",L,16);
+}
+const thumbs=[...document.querySelectorAll(".lab canvas")];
+const drawThumbs=()=>thumbs.forEach(thumb);drawThumbs();addEventListener("resize",drawThumbs);
+})();
+</script>
+</body>
+</html>

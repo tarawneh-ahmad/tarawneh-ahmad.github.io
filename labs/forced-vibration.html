@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDOF Forced Vibration Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab bench — controls + computed properties on the left, live cantilever and three stacked response traces on the right */
+:root{
+  --bg:#f5f6f4; --panel:#ffffff; --ink:#1c2420; --muted:#5d6a63; --line:#d8ddd9;
+  --disp:#1f5fae; --vel:#c2410c; --acc:#7a1f8f; --accent:#0f766e; --steel:#9aa5a0; --force:#0b7a3b; --hot:#c81e1e;
+  --display:"Archivo",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111614; --panel:#19201d; --ink:#e6ece8; --muted:#97a59e; --line:#2c3632;
+  --disp:#6ea8ff; --vel:#fb8c4a; --acc:#d17be6; --accent:#2dd4bf; --steel:#6b7772; --force:#4ade80; --hot:#f87171; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --panel:#19201d; --ink:#e6ece8; --muted:#97a59e; --line:#2c3632;
+  --disp:#6ea8ff; --vel:#fb8c4a; --acc:#d17be6; --accent:#2dd4bf; --steel:#6b7772; --force:#4ade80; --hot:#f87171; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 24px;display:grid;gap:12px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,3.2vw,34px);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:10px;min-width:0}
+h2{font-family:var(--display);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.field{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.field label{font-weight:600}
+.field label i{font-family:var(--mono);font-style:normal;color:var(--muted);font-weight:400;font-size:13px}
+.field input[type=number]{width:96px;font:500 14px var(--mono);padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);text-align:right}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+button{font:600 13px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:5px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.prop{background:var(--panel);padding:8px 10px;display:grid;gap:1px}
+.prop .k{font-size:12px;color:var(--muted)}
+.prop .v{font:500 16px var(--mono);font-variant-numeric:tabular-nums}
+.prop .v small{font-size:11px;color:var(--muted)}
+.eq{font-family:"Times New Roman",Georgia,serif;font-size:17px;line-height:1.9;background:var(--bg);border-radius:6px;padding:10px 12px;overflow-x:auto}
+.eq i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15}.fr>span+span{border-top:1px solid}
+.right{display:grid;gap:10px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .t{font:500 14px var(--mono);color:var(--muted)}
+canvas{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#mech{height:310px}
+.top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px;align-items:start}
+.stack{display:grid;gap:10px;min-width:0}
+@media (max-width:700px){.top{grid-template-columns:minmax(0,1fr)}#mech{height:320px}}
+.trace{height:165px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.sel{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+select{font:500 13px var(--body);padding:5px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.trace.small-trace{height:135px}
+#crd{height:230px;cursor:crosshair}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:4px 8px;font-size:12px}
+.badge{display:inline-block;font:600 12px var(--body);padding:3px 9px;border-radius:99px;border:1px solid currentColor;color:var(--accent)}
+.badge.warm{color:var(--vel)}.badge.hot{color:var(--hot)}
+.eq .small{font-family:var(--body);font-size:12.5px;color:var(--muted);line-height:1.5}
+.eqblk{border-left:3px solid var(--steel);padding:2px 0 4px 10px;margin:6px 0;line-height:2.1}
+.eqblk.ss{border-left-color:var(--accent)}
+.eqblk .lab{display:block;font:600 12px var(--body);color:var(--muted);line-height:1.4}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15}.fr>span+span{border-top:1px solid}
+.sel input{accent-color:var(--accent)}
+</style>
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<a href="../index.html#teaching" style="position:fixed;z-index:50;right:12px;bottom:12px;font:600 13px system-ui,sans-serif;background:#0f766e;color:#fff;padding:8px 12px;border-radius:99px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Back to website</a>
+
+<div class="wrap">
+  <header>
+    <h1>SDOF Forced Vibration Lab</h1>
+    <p class="sub">Undamped cantilever under harmonic load p(t) = p<sub>o</sub> sin ωt. Set the structure, the load and the initial conditions.</p>
+  </header>
+
+  <div class="grid">
+    <aside class="panel">
+      <h2>Structure</h2>
+      <div class="field"><label for="m">Mass <i>m</i></label><input type="number" id="m" step="any" min="0.01"><input type="range" id="mR" min="0" max="1000" aria-label="Mass slider"><span class="note" style="grid-column:1/-1">kg</span></div>
+      <div class="field"><label for="k">Stiffness <i>k</i></label><input type="number" id="k" step="any" min="0.1"><input type="range" id="kR" min="0" max="1000" aria-label="Stiffness slider"><span class="note" style="grid-column:1/-1">N/m (lateral stiffness of the column)</span></div>
+      <h2>Harmonic load</h2>
+      <div class="field"><label for="p0">Amplitude <i>p<sub>o</sub></i></label><input type="number" id="p0" step="any"><input type="range" id="p0R" min="0" max="500" step="5" aria-label="Load amplitude slider"><span class="note" style="grid-column:1/-1">N</span></div>
+      <div class="field"><label for="w">Load frequency <i>ω</i></label><input type="number" id="w" step="any" min="0"><input type="range" id="rR" min="0" max="3" step="0.01" aria-label="Frequency ratio slider"><span class="note" style="grid-column:1/-1" id="rNote">rad/s · slider sets ω/ω<sub>n</sub> from 0 to 3</span></div>
+      <div class="chips" aria-label="Frequency ratio presets"><button data-r="0.25">ω/ωₙ = 0.25</button><button data-r="0.5">0.5</button><button data-r="0.9">0.9</button><button data-r="1">1 (resonance)</button><button data-r="1.5">1.5</button><button data-r="2.5">2.5</button></div>
+      <h2>Initial conditions</h2>
+      <div class="field"><label for="u0">Displacement <i>u(0)</i></label><input type="number" id="u0" step="any"><input type="range" id="u0R" min="-50" max="50" step="1" aria-label="Initial displacement slider"><span class="note" style="grid-column:1/-1">mm</span></div>
+      <div class="field"><label for="v0">Velocity <i>u̇(0)</i></label><input type="number" id="v0" step="any"><input type="range" id="v0R" min="-1000" max="1000" step="10" aria-label="Initial velocity slider"><span class="note" style="grid-column:1/-1">mm/s</span></div>
+
+      <h2>Dynamic properties</h2>
+      <div><span class="badge" id="regime"></span></div>
+      <div class="props" id="props"></div>
+
+      <h2>Equations</h2>
+      <div class="eq">
+        <i>m</i><i>ü</i> + <i>k</i><i>u</i> = <i>p</i><sub>o</sub> sin ω<i>t</i> &nbsp; <i>u</i><sub>st</sub> = <i>p</i><sub>o</sub>/<i>k</i><br>
+        <i>u</i>(<i>t</i>) = <i>u</i><sub>c</sub>(<i>t</i>) + <i>u</i><sub>p</sub>(<i>t</i>)
+        <div class="eqblk tr"><span class="lab">Transient (complementary), at ω<sub>n</sub></span>
+        <i>u</i><sub>c</sub> = <i>u</i>(0) cos ω<sub>n</sub><i>t</i><br>&nbsp;&nbsp;+ [ <span class="fr"><span><i>u̇</i>(0)</span><span>ω<sub>n</sub></span></span> − <span class="fr"><span><i>p</i><sub>o</sub></span><span><i>k</i></span></span> <span class="fr"><span>ω/ω<sub>n</sub></span><span>1 − (ω/ω<sub>n</sub>)<sup>2</sup></span></span> ] sin ω<sub>n</sub><i>t</i></div>
+        <div class="eqblk ss"><span class="lab">Steady state (particular), at ω</span>
+        <i>u</i><sub>p</sub> = <span class="fr"><span><i>p</i><sub>o</sub></span><span><i>k</i></span></span> <span class="fr"><span>1</span><span>1 − (ω/ω<sub>n</sub>)<sup>2</sup></span></span> sin ω<i>t</i></div>
+        <i>R</i><sub>d</sub> = <span class="fr"><span><i>u</i><sub>o</sub></span><span><i>u</i><sub>st</sub></span></span> = <span class="fr"><span>1</span><span>|1 − (ω/ω<sub>n</sub>)<sup>2</sup>|</span></span>
+        <div class="small" style="margin-top:6px">At resonance (ω = ω<sub>n</sub>) with zero initial conditions:<br><i>u</i>(<i>t</i>) = −½ <i>u</i><sub>st</sub> (ω<sub>n</sub><i>t</i> cos ω<sub>n</sub><i>t</i> − sin ω<sub>n</sub><i>t</i>), which grows without bound.</div>
+      </div>
+    </aside>
+
+    <section class="right">
+      <div class="bar">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="primary" id="play">Pause</button>
+          <button id="restart">Restart</button>
+          <label class="sel">Time axis <select id="win"><option value="1">0–1 s</option><option value="2" selected>0–2 s</option><option value="5">0–5 s</option><option value="10">0–10 s</option></select></label>
+          <label class="sel">Speed <select id="spd"><option value="1">Real time</option><option value="0.5">½×</option><option value="0.25" selected>¼×</option><option value="0.1">1/10×</option><option value="0.05">1/20×</option></select></label>
+          <label class="sel"><input type="checkbox" id="parts" checked> Show transient and steady-state parts</label>
+        </div>
+        <span class="t" id="clock">t = 0.000 s</span>
+      </div>
+      <div class="top">
+        <canvas id="mech" aria-label="Animated cantilever column with lumped mass and harmonic force"></canvas>
+        <div class="stack">
+          <canvas id="cp" class="trace small-trace" aria-label="Applied force versus time"></canvas>
+          <canvas id="cu" class="trace" aria-label="Displacement versus time"></canvas>
+        </div>
+      </div>
+      <canvas id="cv" class="trace" aria-label="Velocity versus time"></canvas>
+      <canvas id="ca" class="trace" aria-label="Acceleration versus time"></canvas>
+      <div class="legend">
+        <span style="--c:var(--force)">Load p(t)</span>
+        <span style="--c:var(--disp)">Total u(t)</span>
+        <span style="--c:var(--steel)">Transient part</span>
+        <span style="--c:var(--accent)">Steady-state part</span>
+        <span style="--c:var(--vel)">Velocity u̇(t)</span>
+        <span style="--c:var(--acc)">Acceleration ü(t)</span>
+      </div>
+      <canvas id="crd" aria-label="Deformation response factor versus frequency ratio; click to set the frequency ratio"></canvas>
+      <p class="note" id="speedNote"></p>
+    </section>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const S={m:10,k:4000,p0:50,w:10,u0:0,v0:0,win:2,spd:0.25,parts:true};
+const LOG={m:[0.1,1000],k:[10,1e6]};
+const toR=(v,[a,b])=>Math.round(1000*Math.log(v/a)/Math.log(b/a));
+const fromR=(r,[a,b])=>a*Math.pow(b/a,r/1000);
+const sig=(x,n=4)=>{if(!isFinite(x))return"∞";if(x===0)return"0";const a=Math.abs(x);return a>=1e5||a<1e-3?x.toExponential(2):(+x.toPrecision(n)).toString()};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const wnOf=()=>Math.sqrt(S.k/S.m);
+function syncInputs(){
+  $("m").value=sig(S.m);$("k").value=sig(S.k);$("p0").value=S.p0;$("w").value=sig(S.w);$("u0").value=S.u0;$("v0").value=S.v0;
+  $("mR").value=toR(S.m,LOG.m);$("kR").value=toR(S.k,LOG.k);$("p0R").value=clamp(S.p0,0,500);$("rR").value=clamp(S.w/wnOf(),0,3);
+  $("u0R").value=clamp(S.u0,-50,50);$("v0R").value=clamp(S.v0,-1000,1000);
+}
+function num(id,def){const v=parseFloat($(id).value);return isFinite(v)?v:def}
+
+// ---- response: undamped SDOF, p(t) = po sin(wt); displacements in mm ----
+let M={};
+function model(){
+  const {m,k,p0,w,u0,v0}=S, wn=Math.sqrt(k/m), r=w/wn, ust=p0/k*1000;
+  const R={wn,fn:wn/2/Math.PI,Tn:2*Math.PI/wn,w,f:w/2/Math.PI,T:w>0?2*Math.PI/w:Infinity,r,ust};
+  R.res=Math.abs(1-r*r)<1e-3;
+  if(!R.res){
+    const C=ust/(1-r*r), Bt=v0/wn-C*r;
+    Object.assign(R,{C,Rd:1/Math.abs(1-r*r),uo:Math.abs(C),phase:r<1?0:180});
+    R.ut=t=>u0*Math.cos(wn*t)+Bt*Math.sin(wn*t);
+    R.vt=t=>-u0*wn*Math.sin(wn*t)+Bt*wn*Math.cos(wn*t);
+    R.us=t=>C*Math.sin(w*t);
+    R.vs=t=>C*w*Math.cos(w*t);
+    R.as=t=>-w*w*C*Math.sin(w*t);
+  }else{
+    Object.assign(R,{Rd:Infinity,uo:Infinity,phase:NaN});
+    R.ut=t=>u0*Math.cos(wn*t)+(v0/wn+ust/2)*Math.sin(wn*t);
+    R.vt=t=>-u0*wn*Math.sin(wn*t)+(v0+ust*wn/2)*Math.cos(wn*t);
+    R.us=t=>-(ust/2)*wn*t*Math.cos(wn*t);
+    R.vs=t=>-(ust/2)*wn*(Math.cos(wn*t)-wn*t*Math.sin(wn*t));
+    R.as=t=>(ust/2)*wn*wn*(2*Math.sin(wn*t)+wn*t*Math.cos(wn*t));
+  }
+  R.at=t=>-wn*wn*R.ut(t);
+  R.u=t=>R.ut(t)+R.us(t); R.v=t=>R.vt(t)+R.vs(t); R.a=t=>R.at(t)+R.as(t);
+  R.p=t=>p0*Math.sin(w*t);
+  R.tEnd=S.win;
+  const N=Math.round(clamp(S.win*Math.max(R.fn,R.f)*80,1500,30000));
+  R.t=[];R.U=[];R.UT=[];R.US=[];R.V=[];R.Aa=[];R.P=[];
+  for(let i=0;i<=N;i++){const t=R.tEnd*i/N;R.t.push(t);const a=R.ut(t),b=R.us(t);R.UT.push(a);R.US.push(b);R.U.push(a+b);R.V.push(R.v(t));R.Aa.push(R.a(t));R.P.push(R.p(t))}
+  const mx=a=>a.reduce((p,v)=>Math.max(p,Math.abs(v)),0);
+  R.umax=mx(R.U);R.vmax=mx(R.V);R.amax=mx(R.Aa);R.partsMax=Math.max(mx(R.UT),mx(R.US));
+  return R;
+}
+function renderProps(){
+  const R=M, rows=[
+    ["Natural freq. ω<sub>n</sub>",sig(R.wn),"rad/s"],
+    ["Natural period T<sub>n</sub>",sig(R.Tn),"s"],
+    ["Load freq. ω",sig(R.w),"rad/s"],
+    ["Load period T",isFinite(R.T)?sig(R.T):"∞","s"],
+    ["Frequency ratio ω/ω<sub>n</sub>",sig(R.r,3),""],
+    ["Static deflection u<sub>st</sub> = p<sub>o</sub>/k",sig(R.ust),"mm"],
+    ["Response factor R<sub>d</sub>",R.res?"∞":sig(R.Rd,3),""],
+    ["Steady-state amplitude",R.res?"grows":sig(R.uo),R.res?"":"mm"],
+    ["Peak |u| in window",sig(R.umax),"mm"],
+    ["Phase of steady state",R.res?"—":R.phase+"°",R.res?"":(R.phase===0?"in phase":"opposite")]
+  ];
+  $("props").innerHTML=rows.map(([k,v,u])=>`<div class="prop"><span class="k">${k}</span><span class="v">${v} <small>${u}</small></span></div>`).join("");
+  $("regime").textContent=R.res?"Resonance: ω = ωₙ":R.r<1?"ω < ωₙ: response in phase with load":"ω > ωₙ: response opposite to load";
+  $("regime").className="badge"+(R.res?" hot":Math.abs(1-R.r)<0.15?" warm":"");
+}
+
+// ---- canvas helpers ----
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function setup(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height]}
+function niceStep(w){return w<=1?0.1:w<=2?0.25:w<=5?0.5:1}
+
+// series: [{arr,color,width,dash}]
+function trace(c,series,fn,max,color,label,unit,t,ytitle,ref){
+  const [x,W,H]=setup(c), L=78,Rr=26,T=26,B=34, pw=W-L-Rr, ph=H-T-B;
+  const ink=css("--ink"),mut=css("--muted"),line=css("--line"),steel=css("--steel");
+  x.clearRect(0,0,W,H);
+  const ymax=(max||1)*1.15;
+  const X=tt=>L+pw*tt/M.tEnd, Y=v=>T+ph/2-(v/ymax)*(ph/2);
+  x.strokeStyle=line;x.lineWidth=1;x.font="11px "+css("--mono");x.fillStyle=mut;x.textAlign="right";x.textBaseline="middle";
+  [-1,0,1].forEach(f=>x.fillText(sig(f*max,3),L-6,Y(f*max)));
+  const st=niceStep(M.tEnd);x.textAlign="center";x.textBaseline="top";
+  for(let n=0;n*st<=M.tEnd+1e-9;n++){const tt=n*st,xx=X(tt);x.beginPath();x.moveTo(xx,T);x.lineTo(xx,T+ph);x.stroke();x.fillText(+tt.toFixed(2),xx,T+ph+6)}
+  x.textAlign="right";x.font="600 12px "+css("--body");x.fillText("t (s)",L-8,T+ph+6);
+  x.strokeStyle=mut;x.beginPath();x.moveTo(L,Y(0));x.lineTo(L+pw,Y(0));x.stroke();
+  if(ref&&isFinite(ref)&&ref<ymax){x.setLineDash([5,4]);x.strokeStyle=steel;x.lineWidth=1.2;[1,-1].forEach(s=>{x.beginPath();x.moveTo(L,Y(s*ref));x.lineTo(L+pw,Y(s*ref));x.stroke()});x.setLineDash([])}
+  x.save();x.beginPath();x.rect(L,T-2,pw,ph+4);x.clip();
+  series.forEach(s=>{x.strokeStyle=s.color;x.lineWidth=s.width||2.2;x.setLineDash(s.dash||[]);x.lineJoin="round";x.beginPath();s.arr.forEach((v,i)=>{const xx=X(M.t[i]),yy=Y(v);i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.stroke()});
+  x.restore();x.setLineDash([]);
+  const cx=X(t),cv=fn(t);
+  x.strokeStyle=ink;x.globalAlpha=.35;x.lineWidth=1;x.beginPath();x.moveTo(cx,T);x.lineTo(cx,T+ph);x.stroke();x.globalAlpha=1;
+  x.fillStyle=color;x.beginPath();x.arc(cx,Y(cv),5,0,7);x.fill();
+  x.textAlign="left";x.textBaseline="top";x.font="600 13px "+css("--body");x.fillStyle=color;x.fillText(label,L,4);
+  x.font="12px "+css("--mono");x.fillStyle=ink;x.textAlign="right";x.fillText(`${sig(cv,4)} ${unit}`,L+pw,5);
+  x.save();x.translate(16,T+ph/2);x.rotate(-Math.PI/2);x.textAlign="center";x.textBaseline="middle";x.fillStyle=color;x.font="600 13px "+css("--body");x.fillText(ytitle,0,0);x.restore();
+}
+
+// response factor chart Rd vs r
+const RMAX=3, RDMAX=6;
+function rdChart(){
+  const c=$("crd"),[x,W,H]=setup(c), L=60,Rr=26,T=30,B=38, pw=W-L-Rr, ph=H-T-B;
+  const ink=css("--ink"),mut=css("--muted"),line=css("--line"),acc=css("--accent"),hot=css("--hot");
+  x.clearRect(0,0,W,H);
+  const X=r=>L+pw*r/RMAX, Y=v=>T+ph-ph*v/RDMAX;
+  x.font="11px "+css("--mono");x.fillStyle=mut;x.strokeStyle=line;x.lineWidth=1;
+  x.textAlign="center";x.textBaseline="top";for(let r=0;r<=RMAX+1e-9;r+=0.5){x.beginPath();x.moveTo(X(r),T);x.lineTo(X(r),T+ph);x.stroke();x.fillText(r,X(r),T+ph+6)}
+  x.textAlign="right";x.textBaseline="middle";for(let v=0;v<=RDMAX;v+=1){x.beginPath();x.moveTo(L,Y(v));x.lineTo(L+pw,Y(v));x.stroke();x.fillText(v,L-6,Y(v))}
+  x.fillStyle=mut;x.font="600 12px "+css("--body");x.textAlign="center";x.fillText("Frequency ratio ω/ωₙ",L+pw/2,T+ph+26);
+  x.save();x.translate(16,T+ph/2);x.rotate(-Math.PI/2);x.fillText("Rd = uo / ust",0,0);x.restore();
+  // resonance line
+  x.strokeStyle=hot;x.setLineDash([5,4]);x.beginPath();x.moveTo(X(1),T);x.lineTo(X(1),T+ph);x.stroke();x.setLineDash([]);
+  x.fillStyle=hot;x.textAlign="left";x.textBaseline="bottom";x.font="600 11px "+css("--body");x.fillText("resonance (ω = ωₙ)",X(1)+6,T+ph-4);
+  x.fillStyle=mut;x.font="11px "+css("--body");x.textAlign="center";x.fillText("ω < ωₙ: in phase (0°)",X(0.45),Y(4.6));x.fillText("ω > ωₙ: opposite phase (180°)",X(2.1),Y(4.6));
+  // curve
+  x.save();x.beginPath();x.rect(L,T,pw,ph);x.clip();x.strokeStyle=ink;x.lineWidth=2;
+  [[0,0.999],[1.001,RMAX]].forEach(([a,b])=>{x.beginPath();for(let i=0;i<=300;i++){const r=a+(b-a)*i/300;const yy=Y(1/Math.abs(1-r*r));i?x.lineTo(X(r),yy):x.moveTo(X(r),yy)}x.stroke()});x.restore();
+  // current point
+  const r=M.r, rd=M.Rd;
+  if(r<=RMAX){const yy=Y(isFinite(rd)?Math.min(rd,RDMAX):RDMAX);x.fillStyle=acc;x.beginPath();x.arc(X(r),yy,6,0,7);x.fill();
+    const ly=Math.max(yy-8,T+40);x.font="600 12px "+css("--mono");x.textAlign=r>2.2?"right":"left";x.textBaseline="bottom";x.fillText(`ω/ωₙ = ${sig(r,3)}, Rd = ${isFinite(rd)?sig(rd,3):"∞"}`,X(r)+(r>2.2?-12:12),ly)}
+  x.fillStyle=ink;x.font="600 13px "+css("--body");x.textAlign="left";x.textBaseline="top";x.fillText("Deformation response factor (click to set ω/ωₙ)",L,6);
+  c._map={L,pw};
+}
+
+// cantilever (fixed base, lumped mass at free top) with the harmonic force
+function mech(t){
+  const c=$("mech"),[x,W,H]=setup(c);x.clearRect(0,0,W,H);
+  const ink=css("--ink"),mut=css("--muted"),steel=css("--steel"),disp=css("--disp"),panel=css("--panel"),line=css("--line"),bg=css("--bg"),force=css("--force");
+  const narrow=W<640, baseY=narrow?H-64:H-40, topY=narrow?104:118, h=baseY-topY, cx=narrow?W/2:W*0.4;
+  const span0=Math.max(5,M.umax), pxPerMm=Math.min(W*(W<640?0.3:0.2),130)/span0, ruler=Math.min(span0*pxPerMm,W/2-24);
+  const shape=s=>0.5*(3*s*s-s*s*s), dshape=s=>0.5*(6*s-3*s*s);
+  const u=M.u(t), tip=u*pxPerMm;
+  // ruler
+  const ry=30, span=span0, raw=span/4, mag=Math.pow(10,Math.floor(Math.log10(raw))), stepMm=[1,2,5,10].map(f=>f*mag).find(s=>s>=raw)||10*mag;
+  x.strokeStyle=mut;x.fillStyle=mut;x.lineWidth=1;x.font="10px "+css("--mono");x.textAlign="center";x.textBaseline="top";
+  x.beginPath();x.moveTo(cx-span*pxPerMm,ry);x.lineTo(cx+span*pxPerMm,ry);x.stroke();
+  for(let mm=-Math.floor(span/stepMm)*stepMm;mm<=span+1e-9;mm+=stepMm){const xx=cx+mm*pxPerMm;x.beginPath();x.moveTo(xx,ry);x.lineTo(xx,ry+(Math.abs(mm)<1e-9?9:5));x.stroke();if(!narrow||Math.round(mm/stepMm)%2===0)x.fillText(+mm.toPrecision(3),xx,ry+10)}
+  x.textAlign="left";x.fillText("mm",cx+span*pxPerMm+6,ry-5);
+  x.strokeStyle=line;x.setLineDash([4,4]);x.beginPath();x.moveTo(cx,ry+22);x.lineTo(cx,baseY);x.stroke();x.setLineDash([]);
+  // ground
+  x.fillStyle=bg;x.fillRect(cx-90,baseY,180,16);x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(cx-90,baseY);x.lineTo(cx+90,baseY);x.stroke();
+  x.lineWidth=1;for(let xx=cx-86;xx<=cx+92;xx+=9){x.beginPath();x.moveTo(xx,baseY+1);x.lineTo(xx-9,baseY+12);x.stroke()}
+  // column
+  const path=()=>{x.beginPath();for(let i=0;i<=48;i++){const s=i/48;const px=cx+tip*shape(s),py=baseY-s*h;i?x.lineTo(px,py):x.moveTo(px,py)}};
+  x.lineCap="round";x.lineJoin="round";x.strokeStyle=ink;x.lineWidth=12;path();x.stroke();x.strokeStyle=steel;x.lineWidth=5;path();x.stroke();x.lineCap="butt";
+  x.fillStyle=ink;x.fillRect(cx-16,baseY-6,32,6);
+  // mass
+  const th=clamp(Math.atan(tip*dshape(1)/h),-0.3,0.3), mw=56, mh=36, mx=cx+tip, my=topY;
+  x.save();x.translate(mx,my);x.rotate(th);
+  x.fillStyle=disp;x.beginPath();x.roundRect?x.roundRect(-mw/2,-mh,mw,mh,6):x.rect(-mw/2,-mh,mw,mh);x.fill();
+  x.fillStyle=panel;x.font="600 17px "+css("--body");x.textAlign="center";x.textBaseline="middle";x.fillText("m",0,-mh/2);
+  x.restore();
+  // force arrow, pushing on the left face of the mass (positive = to the right)
+  const p=M.p(t), fl=S.p0>0?(narrow?44:70)*p/S.p0:0, ay=topY-mh/2;
+  if(Math.abs(fl)>3){const d=Math.sign(fl), tipX=d>0?mx-mw/2-2:mx+mw/2+2, tail=tipX-fl;
+    x.strokeStyle=force;x.fillStyle=force;x.lineWidth=3;x.beginPath();x.moveTo(tail,ay);x.lineTo(tipX-8*d,ay);x.stroke();
+    x.beginPath();x.moveTo(tipX,ay);x.lineTo(tipX-10*d,ay-6);x.lineTo(tipX-10*d,ay+6);x.closePath();x.fill();
+    x.font="600 12px "+css("--mono");if(narrow){x.textAlign="center";x.textBaseline="bottom";x.fillText(`p = ${sig(p,3)} N`,mx,topY-mh-8)}else{x.textAlign=d>0?"right":"left";x.textBaseline="bottom";x.fillText(`p(t) = ${sig(p,3)} N`,tail,ay-8)}}
+  // labels
+  x.textBaseline="alphabetic";
+  x.fillStyle=mut;x.font="italic 15px Georgia,serif";x.textAlign="left";x.fillText("k",cx+tip*shape(0.5)+12,baseY-0.5*h);
+  if(!narrow){x.font="12px "+css("--body");x.fillText("fixed base",cx+96,baseY+12)}
+  x.textAlign="left";
+  if(W>=640){x.fillStyle=ink;x.font="800 17px "+css("--display");x.fillText("Structural Dynamics",18,H-34);x.fillStyle=mut;x.font="500 13px "+css("--body");x.fillText("Ahmad Tarawneh, Ph.D., P.E.",18,H-14)}
+  else{x.textAlign="center";x.fillStyle=ink;x.font="800 14px "+css("--display");x.fillText("Structural Dynamics",W/2,H-30);x.fillStyle=mut;x.font="500 12px "+css("--body");x.fillText("Ahmad Tarawneh, Ph.D., P.E.",W/2,H-12)}
+  if(W>=640){const rx=W-200;x.font="600 13px "+css("--mono");
+    [["p",p,"N",force],["u",u,"mm",disp],["u̇",M.v(t),"mm/s",css("--vel")],["ü",M.a(t),"mm/s²",css("--acc")]].forEach(([n,v,un,c2],i)=>{x.fillStyle=c2;x.fillText(`${n} = ${sig(v,3)} ${un}`,rx,80+i*24)})}
+}
+
+// ---- animation ----
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches, tNow=0, last=null;
+function draw(){
+  mech(tNow);
+  trace($("cp"),[{arr:M.P,color:css("--force")}],M.p,S.p0||1,css("--force"),"Load p(t) = pₒ sin ωt","N",tNow,"p (N)",null);
+  const us=[{arr:M.U,color:css("--disp"),width:2.4}];
+  if(S.parts){us.unshift({arr:M.UT,color:css("--steel"),width:1.5,dash:[6,4]},{arr:M.US,color:css("--accent"),width:1.5,dash:[2,3]})}
+  trace($("cu"),us,M.u,S.parts?Math.max(M.umax,M.partsMax):M.umax,css("--disp"),"Displacement u(t)","mm",tNow,"u (mm)",M.res?null:M.uo);
+  trace($("cv"),[{arr:M.V,color:css("--vel")}],M.v,M.vmax,css("--vel"),"Velocity u̇(t)","mm/s",tNow,"u̇ (mm/s)",null);
+  trace($("ca"),[{arr:M.Aa,color:css("--acc")}],M.a,M.amax,css("--acc"),"Acceleration ü(t)","mm/s²",tNow,"ü (mm/s²)",null);
+  rdChart();
+  $("clock").textContent=`t = ${tNow.toFixed(3)} s`;
+}
+function frame(ts){
+  if(last!==null&&playing){const dt=Math.min(0.05,(ts-last)/1000);tNow+=dt*S.spd;if(tNow>M.tEnd)tNow=0}
+  last=ts;draw();requestAnimationFrame(frame);
+}
+function recompute(){
+  M=model();if(tNow>M.tEnd)tNow=0;renderProps();
+  $("rNote").innerHTML=`rad/s · ω/ω<sub>n</sub> = ${sig(M.r,3)} (slider sets the ratio, 0 to 3)`;
+  const app=Math.max(M.fn,M.f)*S.spd;
+  $("speedNote").textContent=`Dashed lines on the displacement plot: grey = transient part (at ωₙ), teal = steady-state part (at ω), and ± the steady-state amplitude. `+
+    (S.spd===1?"Animation runs in real time. ":`Animation runs ${S.spd===0.5?"2":S.spd===0.25?"4":S.spd===0.1?"10":"20"}× slower than real time. `)+
+    (app>2.5?`The fastest motion on screen is ${sig(app,2)} Hz, which is too fast to follow: choose a slower speed.`:"");
+}
+
+// ---- wiring ----
+function readAll(){S.m=Math.max(0.01,num("m",S.m));S.k=Math.max(0.1,num("k",S.k));S.p0=num("p0",S.p0);S.w=Math.max(0,num("w",S.w));S.u0=num("u0",S.u0);S.v0=num("v0",S.v0)}
+function syncSliders(){$("mR").value=toR(S.m,LOG.m);$("kR").value=toR(S.k,LOG.k);$("p0R").value=clamp(S.p0,0,500);$("rR").value=clamp(S.w/wnOf(),0,3);$("u0R").value=clamp(S.u0,-50,50);$("v0R").value=clamp(S.v0,-1000,1000)}
+["m","k","p0","w","u0","v0"].forEach(id=>$(id).addEventListener("input",()=>{readAll();syncSliders();recompute()}));
+$("mR").addEventListener("input",e=>{S.m=+fromR(+e.target.value,LOG.m).toPrecision(3);$("m").value=S.m;$("rR").value=clamp(S.w/wnOf(),0,3);recompute()});
+$("kR").addEventListener("input",e=>{S.k=+fromR(+e.target.value,LOG.k).toPrecision(3);$("k").value=S.k;$("rR").value=clamp(S.w/wnOf(),0,3);recompute()});
+$("p0R").addEventListener("input",e=>{S.p0=+e.target.value;$("p0").value=S.p0;recompute()});
+function setRatio(r){S.w=+(r*wnOf()).toPrecision(4);$("w").value=S.w;$("rR").value=clamp(r,0,3);tNow=0;recompute()}
+$("rR").addEventListener("input",e=>setRatio(+e.target.value));
+document.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>setRatio(+b.dataset.r)));
+$("crd").addEventListener("click",e=>{const c=$("crd"),r=c.getBoundingClientRect(),m=c._map;if(!m)return;const v=clamp((e.clientX-r.left-m.L)/m.pw*RMAX,0,RMAX);setRatio(+v.toFixed(2))});
+$("u0R").addEventListener("input",e=>{S.u0=+e.target.value;$("u0").value=S.u0;tNow=0;recompute()});
+$("v0R").addEventListener("input",e=>{S.v0=+e.target.value;$("v0").value=S.v0;tNow=0;recompute()});
+$("parts").addEventListener("change",e=>{S.parts=e.target.checked});
+$("win").addEventListener("change",e=>{S.win=+e.target.value;tNow=0;recompute()});
+$("spd").addEventListener("change",e=>{S.spd=+e.target.value;recompute()});
+$("play").addEventListener("click",()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play"});
+$("restart").addEventListener("click",()=>{tNow=0});
+$("play").textContent=playing?"Pause":"Play";
+syncInputs();recompute();requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
