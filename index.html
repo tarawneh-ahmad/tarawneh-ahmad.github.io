@@ -495,8 +495,10 @@ document.querySelectorAll("#areas,#featured,.labs").forEach(g=>{
   g.classList.add("reveal");
   once(g,{rootMargin:"0px 0px -8% 0px"},()=>{g.classList.add("in");setTimeout(()=>g.classList.remove("reveal","in"),750)});
 });
-const papers3=$("#papers");
-if(below(papers3)){papers3.classList.add("away");once(papers3,{threshold:.45},()=>papers3.classList.remove("away"))}
+// the three papers replay each time they come back into view; they reset only once fully off screen
+new IntersectionObserver(es=>{const e=es[es.length-1];
+  if(!e.isIntersecting)e.target.classList.add("away");else if(e.intersectionRatio>=.35)e.target.classList.remove("away");
+},{threshold:[0,.35]}).observe($("#papers"));
 if(!still)thumbs.filter(below).forEach(c=>{
   c._p=0;
   once(c,{threshold:.6},()=>{let t0;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);c._p=1-(1-k)**3;thumb(c);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
