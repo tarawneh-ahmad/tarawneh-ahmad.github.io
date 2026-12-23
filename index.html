@@ -33,7 +33,7 @@ img{max-width:100%;display:block}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .links::-webkit-scrollbar{display:none}
 .links a{color:#cfd8d4;text-decoration:none;font:500 14px var(--body);padding:8px 10px;border-radius:6px;white-space:nowrap}
-.links a:hover,.links a.on{color:#fff;background:rgba(255,255,255,.08)}
+.links a.on{color:#fff;background:rgba(255,255,255,.08)}
 .menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:7px 10px;font:600 13px var(--body)}
 @media (max-width:900px){
   .menu-btn{display:block}
@@ -53,9 +53,7 @@ img{max-width:100%;display:block}
 .hero .role b{color:#fff;font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);padding:11px 16px;border-radius:7px;text-decoration:none;border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06)}
-.btn:hover{background:rgba(255,255,255,.16)}
 .btn.primary{background:var(--accent);border-color:var(--accent)}
-.btn.primary:hover{background:#12897f}
 .btn svg{width:16px;height:16px;flex:none}
 .caption{position:absolute;z-index:1;right:max(16px,env(safe-area-inset-right,0px));bottom:12px;font:400 11px var(--mono);color:rgba(255,255,255,.6)}
 
@@ -93,7 +91,6 @@ h3{font:700 19px/1.3 var(--display);margin:0 0 6px;letter-spacing:-.005em}
 .timeline .what{font-weight:600}
 .timeline .note{font-size:14.5px;color:var(--ink2)}
 .tag{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);margin:4px 6px 0 0;text-decoration:none}
-a.tag:hover{background:var(--accent);color:#fff}
 .creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .cred{font:600 13px var(--body);padding:6px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
 
@@ -109,7 +106,6 @@ section.alt .card{background:var(--bg)}
 /* publications */
 .featured{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:48px}
 .feat{background:var(--ink);color:#fff;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
-.feat:hover{background:#222b27}
 .feat .j{font:500 12px var(--mono);color:#7fd1c7;letter-spacing:.06em;text-transform:uppercase}
 .feat .t{font:700 18px/1.3 var(--display)}
 .feat .a{font-size:13.5px;color:#b8c4be;margin-top:auto}
@@ -122,7 +118,6 @@ section.alt .card{background:var(--bg)}
 .yr{font:800 22px var(--display);margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .pub{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .pub .t{font-weight:600;color:var(--ink);text-decoration:none}
-.pub .t:hover{color:var(--accent-ink);text-decoration:underline}
 .pub .au{font-size:14px;color:var(--muted)}
 .pub .au b{color:var(--ink);font-weight:600}
 .pub .ve{font-size:14px;font-style:italic;color:var(--ink2)}
@@ -146,8 +141,7 @@ section.alt .card{background:var(--bg)}
 .courses{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
 .course{font:600 14px var(--body);padding:9px 14px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
 .labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.lab{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.lab:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.09)}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
 .lab canvas{width:100%;height:150px;display:block;background:#f7f8f6;border-bottom:1px solid var(--line)}
 .lab .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .lab .open{margin-top:auto;padding-top:8px;font:600 14px var(--body);color:var(--accent-ink)}
@@ -187,7 +181,6 @@ section:not(.alt) .proj{background:var(--paper)}
 .contact .lede{color:#c4cec9}
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:30px}
 .cbox{border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:4px}
-a.cbox:hover{background:rgba(255,255,255,.06)}
 .cbox .k{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7fd1c7}
 .cbox .v{font-weight:600;word-break:break-word}
 .copy{margin-top:8px;align-self:flex-start;font:600 12px var(--body);background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
@@ -231,7 +224,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .cover{padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .cover img{width:100%;height:auto}
 .btn.dark{color:var(--ink);border-color:var(--line);background:var(--bg)}
-.btn.dark:hover{border-color:var(--ink)}
 button.btn{cursor:pointer}
 @media (max-width:760px){.lab-grid{grid-template-columns:1fr}.lab-grid .article{grid-template-columns:1fr;padding:18px}.cover{max-width:220px}}
 .reader{position:fixed;inset:0;z-index:100;background:rgba(10,13,12,.97);display:flex;flex-direction:column}
@@ -265,10 +257,10 @@ button.btn{cursor:pointer}
 .db p{margin:0;font-size:14.5px;color:var(--ink2)}
 .db-src{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
 .db-src a{font:500 12px var(--mono);text-decoration:none;color:var(--accent-ink);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--paper)}
-.db-src a:hover{border-color:var(--accent)}
 .pill{display:inline-block;font:600 11px var(--body);color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:1px 7px;margin-right:4px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
+<link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
 
@@ -442,7 +434,7 @@ button.btn{cursor:pointer}
     <div class="featured" id="featured"></div>
     <div class="browse">
       <div><b><span id="pubCount">60+</span> publications</b><span class="muted"> · journal articles, book chapters and a magazine article, with search and filters</span></div>
-      <a class="btn primary" href="publications.html" style="color:#fff">Browse all publications →</a>
+      <a class="btn primary" href="publications.html" style="color:#fff">Browse all publications <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -502,9 +494,9 @@ button.btn{cursor:pointer}
     </div>
     <h3 style="margin-bottom:14px">Structural Dynamics virtual labs</h3>
     <div class="labs">
-      <a class="lab" href="labs/free-vibration.html"><canvas data-kind="free" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 1 · SDOF</span><h3>Free Vibration</h3><p class="muted" style="margin:0;font-size:15px">Undamped cantilever: set m, k and initial conditions, then watch ωₙ, Tₙ and the u, u̇, ü traces update live.</p><span class="open">Open lab →</span></div></a>
-      <a class="lab" href="labs/damped-vibration.html"><canvas data-kind="damped" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 2 · SDOF</span><h3>Damped Free Vibration</h3><p class="muted" style="margin:0;font-size:15px">Under-, critically and over-damped response, with the decay envelope, damped period and logarithmic decrement.</p><span class="open">Open lab →</span></div></a>
-      <a class="lab" href="labs/forced-vibration.html"><canvas data-kind="forced" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 3 · SDOF</span><h3>Harmonic Forced Vibration</h3><p class="muted" style="margin:0;font-size:15px">Transient and steady-state parts, the response factor R<sub>d</sub>, and what happens at resonance.</p><span class="open">Open lab →</span></div></a>
+      <a class="lab" href="labs/free-vibration.html"><canvas data-kind="free" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 1 · SDOF</span><h3>Free Vibration</h3><p class="muted" style="margin:0;font-size:15px">Undamped cantilever: set m, k and initial conditions, then watch ωₙ, Tₙ and the u, u̇, ü traces update live.</p><span class="open">Open lab <span class="arrow">→</span></span></div></a>
+      <a class="lab" href="labs/damped-vibration.html"><canvas data-kind="damped" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 2 · SDOF</span><h3>Damped Free Vibration</h3><p class="muted" style="margin:0;font-size:15px">Under-, critically and over-damped response, with the decay envelope, damped period and logarithmic decrement.</p><span class="open">Open lab <span class="arrow">→</span></span></div></a>
+      <a class="lab" href="labs/forced-vibration.html"><canvas data-kind="forced" aria-hidden="true"></canvas><div class="body"><span class="kicker">Lab 3 · SDOF</span><h3>Harmonic Forced Vibration</h3><p class="muted" style="margin:0;font-size:15px">Transient and steady-state parts, the response factor R<sub>d</sub>, and what happens at resonance.</p><span class="open">Open lab <span class="arrow">→</span></span></div></a>
     </div>
   </div>
 </section>
@@ -627,7 +619,7 @@ button.btn{cursor:pointer}
       </div>
     </div>
     <div class="contact-grid">
-      <div class="cbox"><span class="k">Email</span><a class="v" style="color:#fff" href="mailto:ahmadn@hu.edu.jo">ahmadn@hu.edu.jo</a><button class="copy" data-copy="ahmadn@hu.edu.jo">Copy address</button></div>
+      <div class="cbox"><span class="k">Email</span><a class="v" style="color:#fff" href="mailto:ahmadn@hu.edu.jo">ahmadn@hu.edu.jo</a><button class="copy" aria-live="polite" data-copy="ahmadn@hu.edu.jo">Copy address</button></div>
       <div class="cbox"><span class="k">Office</span><span class="v">Department of Civil Engineering<br>The Hashemite University, Zarqa, Jordan</span></div>
       <a class="cbox" href="https://scholar.google.com/citations?user=-vFlSzAAAAAJ&amp;hl=en"><span class="k">Google Scholar</span><span class="v">Citations &amp; full list ↗</span></a>
       <a class="cbox" href="https://orcid.org/0000-0002-9945-7582"><span class="k">ORCID</span><span class="v">0000-0002-9945-7582 ↗</span></a>
@@ -648,14 +640,25 @@ $("#yr").textContent=new Date().getFullYear();
 
 // ---- nav ----
 const btn=$("#menuBtn"),links=$("#links");
-btn.addEventListener("click",()=>{const o=links.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
-links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");btn.setAttribute("aria-expanded",false)}));
+const setMenu=(o,e)=>{links.classList.toggle("instant",!!e&&e.detail===0);links.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)};
+btn.addEventListener("click",e=>setMenu(!links.classList.contains("open"),e));
+links.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false,e)});
+document.addEventListener("pointerdown",e=>{if(links.classList.contains("open")&&!e.target.closest(".nav"))setMenu(false,{detail:1})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&links.classList.contains("open")){setMenu(false,{detail:0});btn.focus()}});
+document.addEventListener("touchstart",()=>{},{passive:true}); // lets iPhone show :active press states
 const secs=[...document.querySelectorAll("section[id]")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
-secs.forEach(s=>io.observe(s));
+secs.forEach(s=>io.observe(s));io.observe($("#top")); // back on the first screen: nothing highlighted
 
 // ---- copy ----
-document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select the address above"}setTimeout(()=>b.textContent="Copy address",2000)}));
+document.querySelectorAll("[data-copy]").forEach(b=>{
+  const label=b.textContent;let back;
+  const say=t=>{b.classList.add("swap");setTimeout(()=>{b.textContent=t;b.classList.remove("swap")},120)};
+  b.addEventListener("click",async()=>{
+    b.style.minWidth=b.offsetWidth+"px"; // keep the button from shrinking under the pointer
+    let t="Copied";try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){t="Select the address above"}
+    clearTimeout(back);say(t);back=setTimeout(()=>say(label),2000)});
+});
 
 // ---- research areas ----
 const ic={
@@ -705,12 +708,12 @@ $("#currentGrid").innerHTML=CUR.map(([i,n,t])=>card(i,n,'M.Sc. · <span class="p
 
 // ---- article reader ----
 const reader=$("#reader"),rimg=$("#rimg"),N=4;let cur=1,lastFocus=null;
-function show(i){cur=Math.min(N,Math.max(1,i));rimg.src=`img/bessc/page-${cur}.webp`;rimg.alt=`Article page ${cur} of ${N}`;$("#pg").textContent=`Page ${cur} of ${N}`;$("#rbody").scrollTop=0}
-function openR(){lastFocus=document.activeElement;reader.hidden=false;document.body.style.overflow="hidden";show(1);$("#closeR").focus()}
-function closeR(){reader.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus()}
+function show(i){cur=Math.min(N,Math.max(1,i));rimg.src=`img/bessc/page-${cur}.webp`;rimg.alt=`Article page ${cur} of ${N}`;$("#pg").textContent=`Page ${cur} of ${N}`;$("#rbody").scrollTop=0;$("#prev").setAttribute("aria-disabled",cur===1);$("#next").setAttribute("aria-disabled",cur===N)}
+function openR(e){reader.classList.toggle("instant",e.detail===0);lastFocus=document.activeElement;reader.hidden=false;document.body.style.overflow="hidden";show(1);$("#closeR").focus()}
+function closeR(e){reader.classList.toggle("instant",!e.detail);reader.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus()}
 $("#openArticle").addEventListener("click",openR);$("#openArticle2").addEventListener("click",openR);
 $("#closeR").addEventListener("click",closeR);$("#prev").addEventListener("click",()=>show(cur-1));$("#next").addEventListener("click",()=>show(cur+1));
-addEventListener("keydown",e=>{if(reader.hidden)return;if(e.key==="Escape")closeR();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+addEventListener("keydown",e=>{if(reader.hidden)return;if(e.key==="Escape")closeR(e);if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
 let tx=null;$("#rbody").addEventListener("touchstart",e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 $("#rbody").addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));tx=null});
 [2,3,4].forEach(i=>{const im=new Image();im.src=`img/bessc/page-${i}.webp`});
@@ -737,6 +740,7 @@ $("#dbGrid").innerHTML=DB.map(([cat,t,n,u,d,ps])=>`<article class="db"><div clas
 
 // ---- lab thumbnails ----
 function thumb(c){
+  const p=c._p??1; // share of the trace drawn so far
   const k=c.dataset.kind,d=window.devicePixelRatio||1,r=c.getBoundingClientRect(),W=r.width,H=r.height;
   c.width=W*d;c.height=H*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,W,H);
   const m=H/2,A=H*0.36,L=16,R=W-16;
@@ -744,11 +748,26 @@ function thumb(c){
   const f=t=>k==="free"?Math.cos(t*9):k==="damped"?Math.exp(-t*1.6)*Math.cos(t*11):(-0.5*(t*9*Math.cos(t*9)-Math.sin(t*9)))/12;
   if(k==="damped"){x.setLineDash([4,4]);x.strokeStyle="#9aa5a0";[1,-1].forEach(s=>{x.beginPath();for(let i=0;i<=200;i++){const t=i/200*2,px=L+(R-L)*i/200,py=m-s*A*Math.exp(-t*1.6);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});x.setLineDash([])}
   x.strokeStyle=k==="forced"?"#c81e1e":"#1f5fae";x.lineWidth=2.2;x.beginPath();
-  for(let i=0;i<=400;i++){const t=i/400*2,px=L+(R-L)*i/400,py=m-A*f(t);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+  for(let i=0;i<=400*p;i++){const t=i/400*2,px=L+(R-L)*i/400,py=m-A*f(t);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
   x.font="500 11px 'IBM Plex Mono',monospace";x.fillStyle="#5d6a63";x.fillText(k==="free"?"u(t), ζ = 0":k==="damped"?"u(t), ζ = 8%":"u(t) at ω = ωₙ",L,16);
 }
 const thumbs=[...document.querySelectorAll(".lab canvas")];
-const drawThumbs=()=>thumbs.forEach(thumb);drawThumbs();addEventListener("resize",drawThumbs);
+const drawThumbs=()=>thumbs.forEach(thumb);
+// ---- entrances: once per group, only for what starts below the first screen ----
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const below=el=>el.getBoundingClientRect().top>innerHeight;
+const once=(el,opt,fn)=>{const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},opt);o.observe(el)};
+document.querySelectorAll("#areas,#featured,#dbGrid,#studentsGrid,#currentGrid,.labs,.awards").forEach(g=>{
+  if(!below(g))return;
+  [...g.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,8)));
+  g.classList.add("reveal");
+  once(g,{rootMargin:"0px 0px -8% 0px"},()=>{g.classList.add("in");setTimeout(()=>g.classList.remove("reveal","in"),750)});
+});
+if(!still)thumbs.filter(below).forEach(c=>{
+  c._p=0;
+  once(c,{threshold:.6},()=>{let t0;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);c._p=1-(1-k)**3;thumb(c);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+});
+drawThumbs();addEventListener("resize",drawThumbs);
 })();
 </script>
 </body>
