@@ -76,6 +76,22 @@ p{text-wrap:pretty}
 @media (max-width:1000px){.hero-foot{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.caption{display:none}.hero .wrap{padding-top:150px;padding-bottom:36px}.hero-face{width:88px;height:88px}}
 
+/* reinforcement reveal: the photo holds for a short scroll while the drawn bars fade in */
+.scene{position:absolute;inset:0;transform:scale(calc(1 + .05*var(--p,0)));transform-origin:70% 45%}
+.hero img.steel,.steel-note{opacity:0}
+.hero img.steel{opacity:calc(.62*var(--p,0))}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;opacity:var(--p,0);background:linear-gradient(90deg,rgba(12,16,14,.9) 0%,rgba(12,16,14,.72) 34%,rgba(12,16,14,0) 66%),linear-gradient(0deg,rgba(12,16,14,.7),rgba(12,16,14,0) 30%)}
+.hero::after{opacity:calc(1 - .85*var(--p,0))}
+.steel-note{position:absolute;z-index:1;right:20px;top:44px;padding:3px 9px;border-radius:6px;background:rgba(12,16,14,.78);font-size:13px;line-height:1.4;color:#fff;opacity:var(--p,0)}
+.journey.live::after{content:"";display:block;height:45svh}
+.journey.live .first{position:sticky;top:var(--pin,60px)}
+@media (max-width:760px){
+  .journey.live::after{height:32svh}
+  .hero::before{display:none}
+  .hero::after{opacity:calc(1 - .2*var(--p,0))}
+  .steel-note{top:calc(72px - var(--pin,60px))}
+}
+
 .stats{background:var(--ink);color:#fff}
 .stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 24px;padding-top:32px;padding-bottom:36px}
 .stat b{display:block;font:800 clamp(38px,4.2vw,50px)/1 var(--display);letter-spacing:-.03em;color:var(--teal-light)}
